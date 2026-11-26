@@ -28,7 +28,7 @@ type AuthModalProps = { open: boolean; onOpenChange: (open: boolean) => void };
 export function AuthModal({ open, onOpenChange }: AuthModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[92dvh] overflow-y-auto rounded-[28px] border-line bg-white p-7 sm:max-w-md sm:p-8">
+      <DialogContent className="max-h-[92dvh] overflow-y-auto rounded-[1.75rem] border-line bg-white p-7 sm:max-w-md sm:p-8">
         {/* Content unmounts when the dialog closes, so every open starts fresh at "email". */}
         <AuthFlow onDone={() => onOpenChange(false)} />
       </DialogContent>
@@ -192,9 +192,9 @@ function AuthFlow({ onDone }: { onDone: () => void }) {
     return (
       <div className="flex flex-col gap-5">
         <DialogTitle asChild>
-          <h2 className="text-[32px] leading-[1.05] font-extrabold">Welcome</h2>
+          <h2 className="text-[2rem] leading-[1.05] font-extrabold">Welcome</h2>
         </DialogTitle>
-        <DialogDescription className="-mt-3 text-[15px] text-muted-foreground">
+        <DialogDescription className="-mt-3 text-[0.9375rem] text-muted-foreground">
           Sign up or log in with your email or Google.
         </DialogDescription>
         <form onSubmit={handleEmailContinue} className="flex flex-col gap-4" noValidate>
@@ -223,9 +223,9 @@ function AuthFlow({ onDone }: { onDone: () => void }) {
     return (
       <div className="flex flex-col gap-5">
         <DialogTitle asChild>
-          <h2 className="text-[32px] leading-[1.05] font-extrabold">Welcome back!</h2>
+          <h2 className="text-[2rem] leading-[1.05] font-extrabold">Welcome back!</h2>
         </DialogTitle>
-        <DialogDescription className="-mt-3 text-[15px] text-muted-foreground">
+        <DialogDescription className="-mt-3 text-[0.9375rem] text-muted-foreground">
           Not you? <LinkButton onClick={() => setStep("signup")}>Create an account</LinkButton>
         </DialogDescription>
         <form onSubmit={handleLogin} className="flex flex-col gap-4" noValidate>
@@ -262,9 +262,9 @@ function AuthFlow({ onDone }: { onDone: () => void }) {
     return (
       <div className="flex flex-col gap-5">
         <DialogTitle asChild>
-          <h2 className="text-[32px] leading-[1.05] font-extrabold">Let&apos;s create an account!</h2>
+          <h2 className="text-[2rem] leading-[1.05] font-extrabold">Let&apos;s create an account!</h2>
         </DialogTitle>
-        <DialogDescription className="-mt-3 text-[15px] text-muted-foreground">
+        <DialogDescription className="-mt-3 text-[0.9375rem] text-muted-foreground">
           Already have one? <LinkButton onClick={() => setStep("login")}>Log in</LinkButton>
         </DialogDescription>
         <SignupFields
@@ -308,9 +308,9 @@ function AuthFlow({ onDone }: { onDone: () => void }) {
   return (
     <div className="flex flex-col gap-5">
       <DialogTitle asChild>
-        <h2 className="text-[32px] leading-[1.05] font-extrabold">Verify your email</h2>
+        <h2 className="text-[2rem] leading-[1.05] font-extrabold">Verify your email</h2>
       </DialogTitle>
-      <DialogDescription className="-mt-3 text-[15px] text-muted-foreground">
+      <DialogDescription className="-mt-3 text-[0.9375rem] text-muted-foreground">
         Enter the {EMAIL_OTP_LENGTH}-digit code we sent to <span className="font-semibold text-ink">{email}</span>.
       </DialogDescription>
       <form onSubmit={handleVerifyOtp} className="flex flex-col gap-4" noValidate>

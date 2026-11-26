@@ -31,8 +31,8 @@ export default function HomePage() {
         <Comparison />
         <ValueChart />
         <FinalCta />
-        <Glow tone="lilac" className="-bottom-40 -left-40 size-[560px]" />
-        <Glow tone="sky" className="-right-40 -bottom-24 size-[480px]" />
+        <Glow tone="lilac" className="-bottom-40 -left-40 size-[35rem]" />
+        <Glow tone="sky" className="-right-40 -bottom-24 size-[30rem]" />
       </div>
     </>
   );

@@ -48,8 +48,8 @@ const benefits: { icon: typeof Zap; title: string; body: string; tint: Tint }[] 
 export function Benefits() {
   return (
     <section className="relative">
-      <Glow tone="lilac" className="top-10 -right-48 size-[620px]" />
-      <Glow tone="sky" className="-bottom-32 -left-48 size-[620px]" />
+      <Glow tone="lilac" className="top-10 -right-48 size-[38.75rem]" />
+      <Glow tone="sky" className="-bottom-32 -left-48 size-[38.75rem]" />
       <Container className="flex flex-col gap-12 py-20 sm:py-24">
         <SectionHeading
           eyebrow="Why us"

@@ -71,7 +71,7 @@ export function FaqBrowser() {
                     onClick={() => pickCategory(c)}
                     aria-pressed={active}
                     className={cn(
-                      "flex w-full items-center justify-between gap-3 rounded-full px-4 py-2.5 text-left text-[15px] font-semibold whitespace-nowrap transition-colors lg:rounded-2xl lg:py-3",
+                      "flex w-full items-center justify-between gap-3 rounded-full px-4 py-2.5 text-left text-[0.9375rem] font-semibold whitespace-nowrap transition-colors lg:rounded-2xl lg:py-3",
                       active ? "bg-ink text-white" : "border border-line bg-white hover:bg-mint"
                     )}
                   >
@@ -141,7 +141,7 @@ export function FaqBrowser() {
                     role="region"
                     aria-labelledby={btnId}
                     hidden={!isOpen}
-                    className="px-5 pb-6 text-[17px] leading-relaxed text-ink-2 sm:px-6"
+                    className="px-5 pb-6 text-[1.0625rem] leading-relaxed text-ink-2 sm:px-6"
                   >
                     {f.answer}
                   </div>

@@ -44,12 +44,12 @@ export function PayoutMethodForm({
   };
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-4 rounded-[24px] border-[1.5px] border-dashed border-ink/40 bg-cream p-5">
+    <form onSubmit={submit} className="flex flex-col gap-4 rounded-[1.5rem] border-[1.5px] border-dashed border-ink/40 bg-cream p-5">
       <p className="font-bold" id={`${id}-title`}>
         {title}
       </p>
       <div>
-        <span className="text-[15px] font-semibold" id={`${id}-platform`}>
+        <span className="text-[0.9375rem] font-semibold" id={`${id}-platform`}>
           Platform
         </span>
         <div role="radiogroup" aria-labelledby={`${id}-platform`} className="mt-2 flex flex-wrap gap-2">

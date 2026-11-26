@@ -39,19 +39,19 @@ export function Comparison() {
   return (
     <section>
       <Container className="py-14 sm:py-20">
-        <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 rounded-[28px] bg-brand px-3 py-10 text-center sm:gap-8 sm:rounded-[36px] sm:px-10 sm:py-12">
+        <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 rounded-[1.75rem] bg-brand px-3 py-10 text-center sm:gap-8 sm:rounded-[2.25rem] sm:px-10 sm:py-12">
           <div className="flex flex-col items-center gap-2">
-            <h2 className="text-3xl leading-[1.02] font-extrabold text-balance sm:text-[44px]">How We Compare</h2>
+            <h2 className="text-3xl leading-[1.02] font-extrabold text-balance sm:text-[2.75rem]">How We Compare</h2>
             <p className="text-base leading-relaxed text-ink-2 sm:text-lg">See why sellers prefer TicketCricket</p>
           </div>
 
-          <div className="w-full max-w-2xl overflow-hidden rounded-[20px] bg-white text-left shadow-[0_30px_60px_-36px_rgba(22,19,31,0.45)]">
+          <div className="w-full max-w-2xl overflow-hidden rounded-[1.25rem] bg-white text-left shadow-[0_30px_60px_-36px_rgba(22,19,31,0.45)]">
             <table className="w-full table-fixed border-collapse">
               <colgroup>
                 <col />
-                <col className="w-[92px] sm:w-[160px]" />
-                <col className="w-[64px] sm:w-[110px]" />
-                <col className="w-[64px] sm:w-[110px]" />
+                <col className="w-[5.75rem] sm:w-[10rem]" />
+                <col className="w-[4rem] sm:w-[6.875rem]" />
+                <col className="w-[4rem] sm:w-[6.875rem]" />
               </colgroup>
               <thead>
                 <tr className="border-b border-line">
@@ -61,11 +61,11 @@ export function Comparison() {
                   {columns.map((c, i) => (
                     <th key={c} scope="col" className="px-1 py-3 text-center">
                       {i === 0 ? (
-                        <span className="inline-flex rounded-full bg-ink px-2 py-1 font-heading text-[11px] font-extrabold text-white sm:px-3.5 sm:text-sm">
+                        <span className="inline-flex rounded-full bg-ink px-2 py-1 font-heading text-[0.6875rem] font-extrabold text-white sm:px-3.5 sm:text-sm">
                           {c}
                         </span>
                       ) : (
-                        <span className="text-[11px] font-semibold text-muted-foreground sm:text-sm">{c}</span>
+                        <span className="text-[0.6875rem] font-semibold text-muted-foreground sm:text-sm">{c}</span>
                       )}
                     </th>
                   ))}

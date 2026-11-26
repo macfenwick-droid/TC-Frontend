@@ -24,8 +24,8 @@ const newWay = [
 export function OldVsNew() {
   return (
     <section className="relative">
-      <Glow tone="peach" className="top-1/3 -left-40 size-[560px]" />
-      <Glow tone="mint" className="-right-40 bottom-0 size-[640px]" />
+      <Glow tone="peach" className="top-1/3 -left-40 size-[35rem]" />
+      <Glow tone="mint" className="-right-40 bottom-0 size-[40rem]" />
       <Container className="flex flex-col gap-12 py-20 sm:py-24">
         <SectionHeading
           align="center"
@@ -35,11 +35,11 @@ export function OldVsNew() {
         />
 
         <div className="relative grid gap-5 lg:grid-cols-2">
-          <div className="flex flex-col gap-6 rounded-[28px] border border-line bg-white p-7 sm:p-9">
+          <div className="flex flex-col gap-6 rounded-[1.75rem] border border-line bg-white p-7 sm:p-9">
             <h3 className="text-2xl font-extrabold text-muted-foreground">The Old Way</h3>
             <ul className="flex flex-col gap-4">
               {oldWay.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-[17px] text-muted-foreground">
+                <li key={item} className="flex items-start gap-3 text-[1.0625rem] text-muted-foreground">
                   <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-peach text-[#9A3412]">
                     <X className="size-3.5" strokeWidth={3} aria-hidden="true" />
                   </span>
@@ -56,7 +56,7 @@ export function OldVsNew() {
             VS
           </span>
 
-          <div className="relative flex flex-col gap-6 overflow-hidden rounded-[28px] bg-brand p-7 sm:p-9">
+          <div className="relative flex flex-col gap-6 overflow-hidden rounded-[1.75rem] bg-brand p-7 sm:p-9">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h3 className="text-2xl font-extrabold">The TicketCricket Way</h3>
               <span className="rounded-full bg-ink px-3 py-1 text-xs font-bold tracking-[0.08em] text-white uppercase">
@@ -65,7 +65,7 @@ export function OldVsNew() {
             </div>
             <ul className="flex flex-col gap-4">
               {newWay.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-[17px] font-semibold">
+                <li key={item} className="flex items-start gap-3 text-[1.0625rem] font-semibold">
                   <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-ink text-brand">
                     <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />
                   </span>

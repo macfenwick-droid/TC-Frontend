@@ -37,7 +37,7 @@ export default function ContactPage() {
       <section>
         <Container className="grid gap-6 pb-20 sm:pb-24 lg:grid-cols-[380px_1fr] lg:gap-8">
           {/* Info panel */}
-          <div className="flex h-fit flex-col gap-8 rounded-[28px] bg-ink p-7 text-white sm:p-8">
+          <div className="flex h-fit flex-col gap-8 rounded-[1.75rem] bg-ink p-7 text-white sm:p-8">
             <div className="flex flex-col gap-2">
               <h2 className="text-2xl font-extrabold">Contact Information</h2>
               <p className="text-sm leading-relaxed text-on-dark-muted">
@@ -88,7 +88,7 @@ export default function ContactPage() {
           </div>
 
           {/* Form */}
-          <div className="rounded-[28px] border border-line bg-white p-6 sm:p-8">
+          <div className="rounded-[1.75rem] border border-line bg-white p-6 sm:p-8">
             <h2 className="mb-1 text-3xl font-extrabold">Send Us a Message</h2>
             <p className="mb-8 text-sm text-muted-foreground">We typically reply within a few hours.</p>
             <ContactForm />

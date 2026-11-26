@@ -48,14 +48,14 @@ export function SubmissionSummary() {
   return (
     <section
       aria-labelledby="submission-heading"
-      className="w-full animate-rise overflow-hidden rounded-[28px] border border-line bg-white text-left [animation-delay:0.2s]"
+      className="w-full animate-rise overflow-hidden rounded-[1.75rem] border border-line bg-white text-left [animation-delay:0.2s]"
     >
       <header className="flex flex-col gap-1 p-6 sm:p-8">
         <p className="text-xs font-bold tracking-wider text-muted-foreground uppercase">
           {s.kind === "single" ? "Event" : "Season Tickets"}
           {orders.length > 0 && <> · Order {orders.map((id) => `#${id}`).join(", ")}</>}
         </p>
-        <h2 id="submission-heading" className="text-2xl leading-tight font-extrabold break-words sm:text-[28px]">
+        <h2 id="submission-heading" className="text-2xl leading-tight font-extrabold break-words sm:text-[1.75rem]">
           {s.kind === "single" ? s.eventName : s.team}
         </h2>
         {s.kind === "single" && (
@@ -74,7 +74,7 @@ export function SubmissionSummary() {
 
       <dl className="grid grid-cols-2 gap-3 px-6 pb-6 sm:grid-cols-3 sm:px-8 sm:pb-8">
         {seatRows.map((item) => (
-          <div key={item.label} className="rounded-[20px] border border-line p-4">
+          <div key={item.label} className="rounded-[1.25rem] border border-line p-4">
             <dt className="text-xs font-bold tracking-wider text-muted-foreground uppercase">{item.label}</dt>
             <dd className="mt-1 text-lg font-extrabold break-words">{item.value}</dd>
           </div>

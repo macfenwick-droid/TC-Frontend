@@ -8,7 +8,7 @@ export const RESELLER_DISCLOSURE =
 
 export function ResellerNotice() {
   return (
-    <div className="border-b border-brand/25 bg-mint px-4 py-2 text-center text-xs leading-snug font-medium text-ink-2 sm:text-[13px]">
+    <div className="border-b border-brand/25 bg-mint px-4 py-2 text-center text-xs leading-snug font-medium text-ink-2 sm:text-[0.8125rem]">
       <p>{RESELLER_DISCLOSURE}</p>
     </div>
   );

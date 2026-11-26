@@ -17,8 +17,8 @@ export function Hero() {
   return (
     <section className="relative">
       {/* Soft colour blobs behind the hero, from the design */}
-      <div aria-hidden="true" className="pointer-events-none absolute -top-10 -right-16 -z-10 size-[520px] rounded-full bg-mint blur-[70px]" />
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-32 -z-10 size-[420px] rounded-full bg-butter blur-[70px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -top-10 -right-16 -z-10 size-[32.5rem] rounded-full bg-mint blur-[4.375rem]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-32 -z-10 size-[26.25rem] rounded-full bg-butter blur-[4.375rem]" />
 
       <Container className="relative grid items-center gap-14 pt-10 pb-20 sm:pb-24 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="flex flex-col items-start gap-6">
@@ -33,7 +33,7 @@ export function Hero() {
             TicketCricket is a ticket reseller and secondary marketplace.
           </p>
 
-          <h1 className="animate-rise text-[52px] leading-[0.95] font-extrabold tracking-[-0.04em] [animation-delay:0.1s] sm:text-7xl lg:text-[84px]">
+          <h1 className="animate-rise text-[3.25rem] leading-[0.95] font-extrabold tracking-[-0.04em] [animation-delay:0.1s] sm:text-7xl lg:text-[5.25rem]">
             Sell Your <br />
             Tickets. <br />
             <span className="relative inline-block">
@@ -60,7 +60,7 @@ export function Hero() {
 
           <ul className="flex animate-rise flex-wrap gap-x-6 gap-y-3 [animation-delay:0.45s]">
             {trustStrip.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex items-center gap-2 text-[15px] font-semibold">
+              <li key={label} className="flex items-center gap-2 text-[0.9375rem] font-semibold">
                 <span className="grid size-6 place-items-center rounded-full bg-mint text-link">
                   <Icon className="size-3.5" strokeWidth={2.6} aria-hidden="true" />
                 </span>
@@ -81,9 +81,9 @@ export function Hero() {
 /** Decorative sample offer (same sample as the current site's hero card). Hidden from screen readers. */
 function HeroVisual() {
   return (
-    <div aria-hidden="true" className="relative mx-auto hidden w-full max-w-[440px] py-10 md:block">
+    <div aria-hidden="true" className="relative mx-auto hidden w-full max-w-[27.5rem] py-10 md:block">
       <div className="animate-rise [animation-delay:0.3s]">
-        <div className="flex rotate-2 animate-float flex-col gap-5 rounded-[28px] border border-line bg-white p-7 shadow-[0_30px_60px_-24px_rgba(22,19,31,0.28)]">
+        <div className="flex rotate-2 animate-float flex-col gap-5 rounded-[1.75rem] border border-line bg-white p-7 shadow-[0_30px_60px_-24px_rgba(22,19,31,0.28)]">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold tracking-[0.12em] text-muted-foreground uppercase">Your Offer</span>
             <span className="inline-flex items-center gap-2 rounded-full bg-mint px-3 py-1 text-xs font-bold text-link">
@@ -127,7 +127,7 @@ function HeroVisual() {
       </div>
 
       <div className="absolute -top-4 -right-6 animate-pop [animation-delay:0.6s]">
-        <div className="flex animate-float items-center gap-3 rounded-[18px] border border-line bg-white py-3 pr-4 pl-3 shadow-[0_18px_32px_-16px_rgba(22,19,31,0.3)] [animation-delay:0.8s]">
+        <div className="flex animate-float items-center gap-3 rounded-[1.125rem] border border-line bg-white py-3 pr-4 pl-3 shadow-[0_18px_32px_-16px_rgba(22,19,31,0.3)] [animation-delay:0.8s]">
           <span className="grid size-9 place-items-center rounded-xl bg-butter">
             <Star className="size-4 fill-ink" />
           </span>
@@ -136,7 +136,7 @@ function HeroVisual() {
       </div>
 
       <div className="absolute -bottom-2 -left-10 animate-pop [animation-delay:0.9s]">
-        <div className="flex animate-float items-center gap-3 rounded-[18px] border border-line bg-white py-3 pr-4 pl-3 shadow-[0_18px_32px_-16px_rgba(22,19,31,0.3)]">
+        <div className="flex animate-float items-center gap-3 rounded-[1.125rem] border border-line bg-white py-3 pr-4 pl-3 shadow-[0_18px_32px_-16px_rgba(22,19,31,0.3)]">
           <span className="grid size-9 place-items-center rounded-xl bg-brand">
             <Zap className="size-4" />
           </span>

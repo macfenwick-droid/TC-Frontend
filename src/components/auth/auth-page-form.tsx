@@ -187,7 +187,7 @@ export function AuthPageForm() {
               aria-selected={isLogin === t.login}
               onClick={() => setMode(t.login)}
               className={cn(
-                "min-h-[46px] rounded-full font-bold transition-colors",
+                "min-h-[2.875rem] rounded-full font-bold transition-colors",
                 isLogin === t.login ? "bg-ink text-white" : "text-muted-foreground hover:text-ink"
               )}
             >

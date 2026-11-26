@@ -60,7 +60,7 @@ const PRIMARY_SITES = ["Ticketmaster", "AXS", "SeatGeek", "Paciolan", "Livenatio
 
 const pillClass = (active: boolean) =>
   cn(
-    "inline-flex min-h-11 items-center gap-1.5 rounded-full border-[1.5px] px-[18px] text-[15px] font-bold transition-colors",
+    "inline-flex min-h-11 items-center gap-1.5 rounded-full border-[1.5px] px-[1.125rem] text-[0.9375rem] font-bold transition-colors",
     active ? "border-ink bg-ink text-white" : "border-line bg-white hover:border-ink"
   );
 
@@ -339,7 +339,7 @@ export function TicketForm() {
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="flex animate-rise flex-col gap-6 rounded-[28px] border border-line bg-white p-6 shadow-[0_30px_60px_-36px_rgba(22,19,31,0.3)] [animation-delay:0.1s] sm:p-9"
+        className="flex animate-rise flex-col gap-6 rounded-[1.75rem] border border-line bg-white p-6 shadow-[0_30px_60px_-36px_rgba(22,19,31,0.3)] [animation-delay:0.1s] sm:p-9"
       >
         {step === 1 && (
           <div className="flex flex-col gap-5">
@@ -379,7 +379,7 @@ export function TicketForm() {
                       <button
                         type="button"
                         onClick={goToAllResults}
-                        className="mt-2 h-[52px] shrink-0 rounded-[14px] bg-ink px-5 font-bold text-white transition-colors hover:bg-ink-2"
+                        className="mt-2 h-[3.25rem] shrink-0 rounded-[0.875rem] bg-ink px-5 font-bold text-white transition-colors hover:bg-ink-2"
                       >
                         Search
                       </button>
@@ -494,7 +494,7 @@ export function TicketForm() {
                 </div>
 
                 <fieldset className="flex flex-col gap-2.5">
-                  <legend className="text-[15px] font-semibold">Primary Site *</legend>
+                  <legend className="text-[0.9375rem] font-semibold">Primary Site *</legend>
                   <div className="mt-2 flex flex-wrap gap-2.5">
                     {PRIMARY_SITES.map((site) => (
                       <button
@@ -679,7 +679,7 @@ export function TicketForm() {
 
             <label
               htmlFor="limitedView"
-              className="flex cursor-pointer items-center gap-3 rounded-2xl border border-line bg-cream p-4 text-[15px] font-medium"
+              className="flex cursor-pointer items-center gap-3 rounded-2xl border border-line bg-cream p-4 text-[0.9375rem] font-medium"
             >
               <Checkbox
                 id="limitedView"

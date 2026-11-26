@@ -14,7 +14,7 @@ async function CopyrightYear() {
   return <>{new Date().getFullYear()}</>;
 }
 
-const columnTitle = "text-[13px] font-bold tracking-[0.14em] text-brand uppercase";
+const columnTitle = "text-[0.8125rem] font-bold tracking-[0.14em] text-brand uppercase";
 // min-h-6: 24px tap targets (WCAG 2.5.8).
 const footerLink = "inline-flex min-h-6 items-center text-white/80 transition-colors hover:text-brand";
 
@@ -26,11 +26,11 @@ export function Footer() {
   const { contact } = siteConfig;
   return (
     <footer className="bg-ink text-white">
-      <Container className="flex flex-col gap-12 pt-16 pb-10 sm:pt-[72px]">
+      <Container className="flex flex-col gap-12 pt-16 pb-10 sm:pt-[4.5rem]">
         <div className="flex flex-wrap justify-between gap-10">
           <div className="flex max-w-sm flex-col gap-4">
             <Logo tone="dark" />
-            <p className="text-[15px] leading-relaxed text-on-dark-muted">
+            <p className="text-[0.9375rem] leading-relaxed text-on-dark-muted">
               The fastest way to sell your tickets. Get instant offers and cash in minutes.
             </p>
             <TrustpilotBadge tone="dark" />

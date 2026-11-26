@@ -25,9 +25,9 @@ type Props = {
 export function OfferPayoutModal({ open, onOpenChange, onConfirm, quoteTotal }: Props) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[92dvh] overflow-y-auto rounded-[28px] border-line bg-white p-6 sm:max-w-lg sm:p-8">
-        <DialogTitle className="text-[28px] leading-tight font-extrabold">Select Payout Method</DialogTitle>
-        <DialogDescription className="-mt-2 text-[15px] text-muted-foreground">
+      <DialogContent className="max-h-[92dvh] overflow-y-auto rounded-[1.75rem] border-line bg-white p-6 sm:max-w-lg sm:p-8">
+        <DialogTitle className="text-[1.75rem] leading-tight font-extrabold">Select Payout Method</DialogTitle>
+        <DialogDescription className="-mt-2 text-[0.9375rem] text-muted-foreground">
           Where should we send your money when the tickets are transferred?
         </DialogDescription>
         {/* Mounted only while open, so every open starts from the saved default. */}
@@ -142,7 +142,7 @@ function PayoutPicker({ onCancel, onConfirm, quoteTotal }: Omit<Props, "open" | 
           <div
             key={m.id}
             className={cn(
-              "flex items-center justify-between gap-3 rounded-[20px] border-[1.5px] p-4 transition-colors",
+              "flex items-center justify-between gap-3 rounded-[1.25rem] border-[1.5px] p-4 transition-colors",
               selectedId === m.id ? "border-ink bg-mint" : "border-line bg-white hover:border-ink/30"
             )}
           >
@@ -158,7 +158,7 @@ function PayoutPicker({ onCancel, onConfirm, quoteTotal }: Omit<Props, "open" | 
                 <span className="flex flex-wrap items-center gap-2 font-bold">
                   {m.company}
                   {m.company === "Venmo" && (
-                    <span className="rounded-full bg-butter px-2 py-0.5 text-[11px] font-bold text-amber-fg">3% surcharge</span>
+                    <span className="rounded-full bg-butter px-2 py-0.5 text-[0.6875rem] font-bold text-amber-fg">3% surcharge</span>
                   )}
                 </span>
                 <span className="truncate text-sm text-muted-foreground">{m.account}</span>
@@ -189,14 +189,14 @@ function PayoutPicker({ onCancel, onConfirm, quoteTotal }: Omit<Props, "open" | 
       <button
         type="button"
         onClick={() => setEditing("new")}
-        className="flex min-h-12 items-center justify-center gap-2 rounded-[20px] border-[1.5px] border-dashed border-line font-bold text-muted-foreground hover:border-ink hover:text-ink"
+        className="flex min-h-12 items-center justify-center gap-2 rounded-[1.25rem] border-[1.5px] border-dashed border-line font-bold text-muted-foreground hover:border-ink hover:text-ink"
       >
         <Plus className="size-4" aria-hidden="true" />
         Add another method
       </button>
 
       {isVenmo && quoteTotal != null && (
-        <div className="flex items-start gap-2.5 rounded-[20px] bg-butter p-4 text-sm text-amber-fg">
+        <div className="flex items-start gap-2.5 rounded-[1.25rem] bg-butter p-4 text-sm text-amber-fg">
           <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           <div>
             <p className="font-bold">Venmo 3% surcharge applies</p>

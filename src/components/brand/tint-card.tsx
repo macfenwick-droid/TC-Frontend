@@ -23,7 +23,7 @@ export function TintCard({
   return (
     <div
       className={cn(
-        "rounded-[28px] p-6 sm:p-7",
+        "rounded-[1.75rem] p-6 sm:p-7",
         tintClasses[tint],
         lift &&
           "transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_40px_-24px_rgba(22,19,31,0.35)]",

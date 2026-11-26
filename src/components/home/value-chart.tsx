@@ -62,8 +62,8 @@ const chartSummary = data.map((d) => `${d.label}: ${d.value}%`).join(", ");
 export function ValueChart() {
   return (
     <section className="relative">
-      <Glow tone="mint" className="top-24 -left-48 size-[620px]" />
-      <Glow tone="peach" className="top-1/3 -right-48 size-[620px]" />
+      <Glow tone="mint" className="top-24 -left-48 size-[38.75rem]" />
+      <Glow tone="peach" className="top-1/3 -right-48 size-[38.75rem]" />
       <Container className="flex flex-col items-center gap-10 py-20 sm:py-24">
         <div className="flex max-w-2xl flex-col items-center gap-4 text-center">
           <Eyebrow tone="peach" className="text-[#9A3412]">
@@ -78,7 +78,7 @@ export function ValueChart() {
           </p>
         </div>
 
-        <figure className="w-full max-w-4xl rounded-[28px] border border-line bg-white p-5 shadow-[0_30px_60px_-36px_rgba(22,19,31,0.3)] sm:p-8">
+        <figure className="w-full max-w-4xl rounded-[1.75rem] border border-line bg-white p-5 shadow-[0_30px_60px_-36px_rgba(22,19,31,0.3)] sm:p-8">
           <figcaption className="mb-4 flex flex-wrap items-start justify-between gap-3">
             <span className="flex flex-col gap-0.5">
               <span className="font-heading text-lg font-extrabold">Ticket Value Over Time</span>
@@ -154,7 +154,7 @@ export function ValueChart() {
           <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
             {insights.map((i) => (
               <div key={i.title} className={`rounded-2xl px-2 py-3 text-center sm:px-4 ${i.bg}`}>
-                <p className="text-[11px] font-bold tracking-wide uppercase sm:text-xs" style={{ color: zoneColor[i.zone].text }}>
+                <p className="text-[0.6875rem] font-bold tracking-wide uppercase sm:text-xs" style={{ color: zoneColor[i.zone].text }}>
                   {i.title}
                 </p>
                 <p className="mt-0.5 text-xs text-ink-2">{i.body}</p>

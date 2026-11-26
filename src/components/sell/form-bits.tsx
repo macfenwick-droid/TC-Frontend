@@ -25,7 +25,7 @@ export function StepProgress({ steps, current }: { steps: string[]; current: num
                 done ? "bg-brand" : active ? "bg-ink" : "bg-line"
               )}
             />
-            <span className={cn("flex items-center gap-1.5 text-[13px] font-bold", n <= current ? "text-ink" : "text-subtle")}>
+            <span className={cn("flex items-center gap-1.5 text-[0.8125rem] font-bold", n <= current ? "text-ink" : "text-subtle")}>
               {done && <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />}
               {n}. {label}
             </span>
@@ -40,7 +40,7 @@ export function StepProgress({ steps, current }: { steps: string[]; current: num
 export function StepHeading({ title, subtitle }: { title: string; subtitle: string }) {
   return (
     <div className="flex flex-col gap-1">
-      <h2 className="text-[28px] leading-tight font-bold">{title}</h2>
+      <h2 className="text-[1.75rem] leading-tight font-bold">{title}</h2>
       <p className="text-muted-foreground">{subtitle}</p>
     </div>
   );

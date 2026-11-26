@@ -33,11 +33,11 @@ export function Glow({ tone, className }: { tone: keyof typeof tones; className?
 export function PageGlow({ long = false }: { long?: boolean }) {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-      <Glow tone="mint" className="-top-32 -right-40 size-[640px]" />
-      <Glow tone="butter" className="top-[45%] -left-56 size-[600px] -translate-y-1/2" />
-      {long && <Glow tone="sky" className="top-[28%] -right-56 size-[620px]" />}
-      {long && <Glow tone="peach" className="top-[68%] -left-56 size-[600px]" />}
-      <Glow tone="lilac" className="-right-48 -bottom-32 size-[580px]" />
+      <Glow tone="mint" className="-top-32 -right-40 size-[40rem]" />
+      <Glow tone="butter" className="top-[45%] -left-56 size-[37.5rem] -translate-y-1/2" />
+      {long && <Glow tone="sky" className="top-[28%] -right-56 size-[38.75rem]" />}
+      {long && <Glow tone="peach" className="top-[68%] -left-56 size-[37.5rem]" />}
+      <Glow tone="lilac" className="-right-48 -bottom-32 size-[36.25rem]" />
     </div>
   );
 }

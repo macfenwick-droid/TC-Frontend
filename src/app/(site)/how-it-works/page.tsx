@@ -75,19 +75,19 @@ export default function HowItWorksPage() {
           />
 
           <ol className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            <span aria-hidden="true" className="absolute top-[27px] right-[calc((100%-72px)/4-29px)] left-7 hidden h-1 rounded-full bg-ink lg:block" />
+            <span aria-hidden="true" className="absolute top-[1.6875rem] right-[calc((100%-72px)/4-29px)] left-7 hidden h-1 rounded-full bg-ink lg:block" />
             {steps.map((s, i) => (
               <li key={s.title} className="relative flex flex-col gap-3.5">
                 <span
                   className={cn(
-                    "grid size-[58px] animate-pop place-items-center rounded-full border-[3px] border-ink font-heading text-[22px] font-extrabold",
+                    "grid size-[3.625rem] animate-pop place-items-center rounded-full border-[3px] border-ink font-heading text-[1.375rem] font-extrabold",
                     tintClasses[s.tint]
                   )}
                   style={{ animationDelay: `${0.2 + i * 0.15}s` }}
                 >
                   {i + 1}
                 </span>
-                <a href={`#step-${i + 1}`} className="font-heading text-[22px] leading-tight font-bold hover:text-link">
+                <a href={`#step-${i + 1}`} className="font-heading text-[1.375rem] leading-tight font-bold hover:text-link">
                   {s.title}
                 </a>
                 <span className="text-muted-foreground">{s.detail}</span>
@@ -99,7 +99,7 @@ export default function HowItWorksPage() {
 
       {/* Step details */}
       <section>
-        <Container className="flex flex-col gap-16 py-20 sm:gap-[72px] sm:py-24">
+        <Container className="flex flex-col gap-16 py-20 sm:gap-[4.5rem] sm:py-24">
           {steps.map(({ icon: Icon, title, body, detail, tint, label }, i) => (
             <div
               key={title}
@@ -110,11 +110,11 @@ export default function HowItWorksPage() {
                 <span className={cn("font-heading text-lg font-extrabold", label)}>
                   STEP {String(i + 1).padStart(2, "0")}
                 </span>
-                <h2 className="text-4xl leading-[1.05] font-extrabold sm:text-[44px]">{title}</h2>
+                <h2 className="text-4xl leading-[1.05] font-extrabold sm:text-[2.75rem]">{title}</h2>
                 <p className="text-lg leading-relaxed text-muted-foreground">{body}</p>
               </div>
-              <div className={cn("flex justify-center rounded-[32px] p-8 sm:p-10", tintClasses[tint])}>
-                <div className="flex w-full max-w-[380px] animate-float flex-col items-center gap-4 rounded-[22px] bg-white p-7 text-center shadow-[0_24px_48px_-24px_rgba(22,19,31,0.3)]">
+              <div className={cn("flex justify-center rounded-[2rem] p-8 sm:p-10", tintClasses[tint])}>
+                <div className="flex w-full max-w-[23.75rem] animate-float flex-col items-center gap-4 rounded-[1.375rem] bg-white p-7 text-center shadow-[0_24px_48px_-24px_rgba(22,19,31,0.3)]">
                   <span className="grid size-16 place-items-center rounded-2xl bg-ink text-brand">
                     <Icon className="size-7" aria-hidden="true" />
                   </span>

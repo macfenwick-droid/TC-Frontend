@@ -117,7 +117,7 @@ export function AuthCallback() {
     <div className="flex flex-col items-center gap-4 py-10 text-center" role="status" aria-live="polite">
       <h1 className="sr-only">Signing In</h1>
       <Loader2 className={cn("size-8", hasCode ? "animate-spin text-brand" : "text-subtle")} aria-hidden="true" />
-      <p className="text-[17px] font-medium">{message}</p>
+      <p className="text-[1.0625rem] font-medium">{message}</p>
     </div>
   );
 }

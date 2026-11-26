@@ -91,7 +91,7 @@ export function EventSearchResults() {
             className={cn(fieldClass, "bg-white pl-10")}
           />
         </label>
-        <button type="submit" className="mt-2 h-[52px] shrink-0 rounded-[14px] bg-ink px-6 font-bold text-white hover:bg-ink-2">
+        <button type="submit" className="mt-2 h-[3.25rem] shrink-0 rounded-[0.875rem] bg-ink px-6 font-bold text-white hover:bg-ink-2">
           Search
         </button>
       </form>

@@ -34,7 +34,7 @@ export function SaleCard({
   ].filter((c): c is { k: string; v: string } => !!c);
 
   return (
-    <article className="flex flex-col gap-5 rounded-[28px] border border-line bg-white p-5 sm:p-7">
+    <article className="flex flex-col gap-5 rounded-[1.75rem] border border-line bg-white p-5 sm:p-7">
       <div className="grid gap-5 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-start">
         {day && (
           <div
@@ -51,8 +51,8 @@ export function SaleCard({
             Order #{sale.ticket_group_id}
             {formatDate(sale.created_at) && <> · {formatDate(sale.created_at)}</>}
           </p>
-          <h2 className="text-xl leading-tight font-bold sm:text-[22px]">{sale.event_name}</h2>
-          <p className="text-[15px] text-muted-foreground">
+          <h2 className="text-xl leading-tight font-bold sm:text-[1.375rem]">{sale.event_name}</h2>
+          <p className="text-[0.9375rem] text-muted-foreground">
             {formatEventDateTime(sale.event_date, sale.event_time)}
             {sale.venue && (
               <>
@@ -76,7 +76,7 @@ export function SaleCard({
             <span className="text-xs font-bold tracking-wider text-muted-foreground uppercase">{amountLabel}</span>
             {total ? (
               <>
-                <span className="font-heading text-[28px] leading-tight font-extrabold">{money(total)}</span>
+                <span className="font-heading text-[1.75rem] leading-tight font-extrabold">{money(total)}</span>
                 <span className="text-sm text-muted-foreground">{money(total / sale.quantity)} / ticket</span>
                 {amountExtra}
               </>

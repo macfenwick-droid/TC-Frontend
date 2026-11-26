@@ -170,7 +170,7 @@ export function SeasonTicketForm() {
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="flex animate-rise flex-col gap-6 rounded-[28px] border border-line bg-white p-6 shadow-[0_30px_60px_-36px_rgba(22,19,31,0.3)] [animation-delay:0.1s] sm:p-9"
+        className="flex animate-rise flex-col gap-6 rounded-[1.75rem] border border-line bg-white p-6 shadow-[0_30px_60px_-36px_rgba(22,19,31,0.3)] [animation-delay:0.1s] sm:p-9"
       >
         {step === 1 && (
           <div className="flex flex-col gap-5">
@@ -297,7 +297,7 @@ export function SeasonTicketForm() {
                         {checked && <Check className="size-3" strokeWidth={3.5} aria-hidden="true" />}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block text-[15px] leading-tight font-semibold">{game.name}</span>
+                        <span className="block text-[0.9375rem] leading-tight font-semibold">{game.name}</span>
                         <span className="mt-1 block text-sm text-ink-2">
                           {formatDate(game.date)} · {formatTime(game.time)}
                         </span>

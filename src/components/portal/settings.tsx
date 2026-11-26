@@ -56,7 +56,7 @@ export function Settings() {
         role="tabpanel"
         id={`panel-${active}`}
         aria-labelledby={`tab-${active}`}
-        className="max-w-2xl rounded-[28px] border border-line bg-white p-5 sm:p-8"
+        className="max-w-2xl rounded-[1.75rem] border border-line bg-white p-5 sm:p-8"
       >
         {active === "personal" && <PersonalInfo />}
         {active === "password" && <PasswordPanel />}
@@ -144,7 +144,7 @@ function PasswordPanel() {
   return (
     <form onSubmit={save} className="flex flex-col gap-5">
       {isGoogleOnly && (
-        <p className="rounded-[20px] bg-butter p-4 text-[15px] leading-relaxed text-amber-fg">
+        <p className="rounded-[1.25rem] bg-butter p-4 text-[0.9375rem] leading-relaxed text-amber-fg">
           You signed up with Google OAuth. To add an email/password, click &quot;Forgot password&quot; from the login
           screen — we&apos;ll email you a link to set one. Password change is disabled here.
         </p>
@@ -237,7 +237,7 @@ function PayoutMethods() {
   return (
     <div className="flex flex-col gap-4">
       {methods.isError ? (
-        <p className="rounded-[20px] bg-peach p-4 font-medium" role="alert">
+        <p className="rounded-[1.25rem] bg-peach p-4 font-medium" role="alert">
           Could not load payout methods. {methods.error.message || "Try again later."}
         </p>
       ) : list.length === 0 ? (
@@ -249,7 +249,7 @@ function PayoutMethods() {
             <div
               key={m.id}
               className={cn(
-                "flex items-center justify-between gap-3 rounded-[20px] border-[1.5px] p-4 transition-colors",
+                "flex items-center justify-between gap-3 rounded-[1.25rem] border-[1.5px] p-4 transition-colors",
                 m.is_default ? "border-brand bg-mint" : "border-line bg-white hover:border-ink/30"
               )}
             >

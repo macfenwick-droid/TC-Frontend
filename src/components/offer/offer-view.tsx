@@ -80,7 +80,7 @@ export function OfferView() {
       <section className="bg-ink py-14 text-center text-white sm:py-16">
         <div className="mx-auto flex max-w-xl flex-col items-center gap-4 px-4">
           <Eyebrow tone="dark">Your Offer</Eyebrow>
-          <h1 className="text-[40px] leading-none font-extrabold sm:text-6xl">
+          <h1 className="text-[2.5rem] leading-none font-extrabold sm:text-6xl">
             Review Your <span className="text-brand">Offer</span>
           </h1>
           <p className="text-lg text-on-dark-muted">Check the details below and accept or decline.</p>
@@ -89,20 +89,20 @@ export function OfferView() {
 
       <div className="mx-auto w-full max-w-2xl px-4 py-10 sm:py-12">
         {offer.isPending ? (
-          <div className="rounded-[28px] border border-line bg-white p-10">
+          <div className="rounded-[1.75rem] border border-line bg-white p-10">
             <LoadingState label="Loading offer details…" />
           </div>
         ) : !data || !tg || !quote ? (
-          <div className="flex flex-col items-center gap-2 rounded-[28px] border border-line bg-white p-12 text-center" role="alert">
+          <div className="flex flex-col items-center gap-2 rounded-[1.75rem] border border-line bg-white p-12 text-center" role="alert">
             <p className="font-medium text-muted-foreground">No offer found for this ticket group.</p>
             {offer.isError && <p className="text-sm text-subtle">{offer.error.message}</p>}
           </div>
         ) : (
-          <article className="overflow-hidden rounded-[32px] border border-line bg-white shadow-[0_30px_80px_-40px_rgba(20,24,38,0.35)]">
+          <article className="overflow-hidden rounded-[2rem] border border-line bg-white shadow-[0_30px_80px_-40px_rgba(20,24,38,0.35)]">
             <header className="flex flex-col gap-4 p-6 sm:flex-row sm:items-start sm:justify-between sm:p-8">
               <div className="flex min-w-0 flex-col gap-1">
                 <p className="text-xs font-bold tracking-wider text-muted-foreground uppercase">Event</p>
-                <h2 className="text-2xl leading-tight font-extrabold sm:text-[28px]">{tg.event_name}</h2>
+                <h2 className="text-2xl leading-tight font-extrabold sm:text-[1.75rem]">{tg.event_name}</h2>
               </div>
               <StatusPill status={tg.status} className="self-start" />
             </header>
@@ -130,7 +130,7 @@ export function OfferView() {
                 },
                 { label: "Offer Status", value: quote.status, highlight: true },
               ].map((item) => (
-                <div key={item.label} className="rounded-[20px] border border-line p-4">
+                <div key={item.label} className="rounded-[1.25rem] border border-line p-4">
                   <dt className="text-xs font-bold tracking-wider text-muted-foreground uppercase">{item.label}</dt>
                   <dd className={cn("mt-1 text-lg font-extrabold break-words", item.highlight && "text-amber-fg capitalize")}>
                     {item.value}

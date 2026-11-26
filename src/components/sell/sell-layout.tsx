@@ -33,22 +33,22 @@ export function SellLayout({
       <section className="flex min-w-0 flex-col gap-7">
         <div className="flex animate-rise flex-col gap-3">
           <Eyebrow>{eyebrow}</Eyebrow>
-          <h1 className="text-[42px] leading-none font-extrabold sm:text-6xl">{title}</h1>
-          <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-[19px]">{description}</p>
+          <h1 className="text-[2.625rem] leading-none font-extrabold sm:text-6xl">{title}</h1>
+          <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-[1.1875rem]">{description}</p>
         </div>
         {children}
       </section>
 
       <aside className="flex animate-rise flex-col gap-5 [animation-delay:0.2s] lg:sticky lg:top-24">
-        <ul className="flex flex-col gap-5 rounded-[28px] bg-ink p-7 text-white sm:p-8">
+        <ul className="flex flex-col gap-5 rounded-[1.75rem] bg-ink p-7 text-white sm:p-8">
           {trustPoints.map(({ icon: Icon, title: t, desc, bg }) => (
             <li key={t} className="flex items-start gap-3.5">
               <span className={`grid size-9 shrink-0 place-items-center rounded-full text-ink ${bg}`}>
                 <Icon className="size-4" strokeWidth={2.4} aria-hidden="true" />
               </span>
               <span className="flex flex-col gap-1">
-                <b className="text-[17px] leading-snug">{t}</b>
-                <span className="text-[15px] leading-normal text-on-dark-muted">{desc}</span>
+                <b className="text-[1.0625rem] leading-snug">{t}</b>
+                <span className="text-[0.9375rem] leading-normal text-on-dark-muted">{desc}</span>
               </span>
             </li>
           ))}
@@ -63,7 +63,7 @@ export function SellLayout({
 /** The current site's seller review card (sell sidebars, auth panel). */
 export function SellerReview({ className }: { className?: string }) {
   return (
-    <figure className={cn("flex flex-col gap-3 rounded-[28px] border border-line bg-white p-7 text-ink", className)}>
+    <figure className={cn("flex flex-col gap-3 rounded-[1.75rem] border border-line bg-white p-7 text-ink", className)}>
       <span className="flex items-center gap-1" role="img" aria-label={`Rated ${siteConfig.sellerRating} out of 5`}>
         {[0, 1, 2, 3, 4].map((i) => (
           <span key={i} className="grid size-6 place-items-center rounded bg-brand">
@@ -72,7 +72,7 @@ export function SellerReview({ className }: { className?: string }) {
         ))}
         <span className="ml-1.5 text-sm font-bold">{siteConfig.sellerRating}/5</span>
       </span>
-      <blockquote className="text-[17px] leading-normal font-medium">
+      <blockquote className="text-[1.0625rem] leading-normal font-medium">
         &ldquo;Got my offer in minutes and was paid in under 5 minutes. Incredibly easy!&rdquo;
       </blockquote>
       <figcaption className="text-sm text-muted-foreground">— Tom W., Seattle</figcaption>

@@ -27,7 +27,7 @@ export default function SellSearchPage() {
           <p className="text-muted-foreground">Pick your event to continue selling your tickets.</p>
         </div>
         {/* Reads ?q= from the URL, so it renders in the browser. */}
-        <Suspense fallback={<div className="h-[52px] rounded-[14px] border-[1.5px] border-line bg-white" />}>
+        <Suspense fallback={<div className="h-[3.25rem] rounded-[0.875rem] border-[1.5px] border-line bg-white" />}>
           <EventSearchResults />
         </Suspense>
       </Container>

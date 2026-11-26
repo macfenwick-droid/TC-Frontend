@@ -173,7 +173,7 @@ export function ResetPasswordForm() {
         ) : (
           <AlertCircle className="size-8 text-amber-fg" aria-hidden="true" />
         )}
-        <p className="text-[17px] font-medium" role="status" aria-live="polite">
+        <p className="text-[1.0625rem] font-medium" role="status" aria-live="polite">
           {message}
         </p>
 

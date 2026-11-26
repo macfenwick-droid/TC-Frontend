@@ -46,7 +46,7 @@ export function PortalNav() {
 
       {/* Desktop: sidebar */}
       <aside className="hidden flex-col gap-4 lg:sticky lg:top-24 lg:flex">
-        <nav aria-label="Dashboard" className="rounded-[28px] bg-ink p-4 text-white">
+        <nav aria-label="Dashboard" className="rounded-[1.75rem] bg-ink p-4 text-white">
           <p className="px-3 pt-2 pb-4 text-xs font-bold tracking-[0.14em] text-on-dark-muted uppercase">Dashboard</p>
           <ul className="flex flex-col gap-1">
             {items.map(({ name, href, icon: Icon }) => {
@@ -70,7 +70,7 @@ export function PortalNav() {
           </ul>
         </nav>
 
-        <div className="flex flex-col gap-2 rounded-[28px] bg-mint p-5 text-[15px]">
+        <div className="flex flex-col gap-2 rounded-[1.75rem] bg-mint p-5 text-[0.9375rem]">
           <p className="font-bold">Contact</p>
           <a href={siteConfig.contact.phoneHref} className="inline-flex items-center gap-2 font-semibold text-link hover:underline">
             <Phone className="size-4" aria-hidden="true" />

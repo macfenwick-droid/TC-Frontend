@@ -13,7 +13,7 @@ export function LoadingState({ label }: { label: string }) {
 
 export function ErrorState({ message }: { message: string }) {
   return (
-    <div className="flex items-start gap-3 rounded-[20px] bg-peach p-5 font-medium" role="alert">
+    <div className="flex items-start gap-3 rounded-[1.25rem] bg-peach p-5 font-medium" role="alert">
       <AlertCircle className="mt-0.5 size-5 shrink-0 text-destructive" aria-hidden="true" />
       {message}
     </div>
@@ -22,7 +22,7 @@ export function ErrorState({ message }: { message: string }) {
 
 export function EmptyState({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center gap-3 rounded-[28px] border border-dashed border-line bg-white px-6 py-16 text-center">
+    <div className="flex flex-col items-center gap-3 rounded-[1.75rem] border border-dashed border-line bg-white px-6 py-16 text-center">
       <span className="grid size-14 place-items-center rounded-2xl bg-cream">
         <Icon className="size-7 text-subtle" aria-hidden="true" />
       </span>

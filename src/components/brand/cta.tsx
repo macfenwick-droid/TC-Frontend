@@ -25,7 +25,7 @@ export const ctaVariants = cva(
       size: {
         sm: "min-h-11 px-4 text-sm",
         md: "min-h-12 px-6 text-base",
-        lg: "min-h-14 px-7 text-[17px]",
+        lg: "min-h-14 px-7 text-[1.0625rem]",
       },
       withArrow: {
         true: "",

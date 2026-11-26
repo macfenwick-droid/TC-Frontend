@@ -38,7 +38,7 @@ export default function ThankYouPage() {
 
         <SubmissionSummary />
 
-        <section className="w-full animate-rise rounded-[28px] bg-ink p-7 text-left text-white [animation-delay:0.25s] sm:p-8">
+        <section className="w-full animate-rise rounded-[1.75rem] bg-ink p-7 text-left text-white [animation-delay:0.25s] sm:p-8">
           <h2 className="mb-5 text-2xl font-bold">What happens next?</h2>
           <ol className="flex flex-col gap-4">
             {nextSteps.map((s, i) => (
@@ -48,7 +48,7 @@ export default function ThankYouPage() {
                 >
                   {i + 1}
                 </span>
-                <span className="pt-1 text-[17px] leading-snug text-on-dark-muted">{s}</span>
+                <span className="pt-1 text-[1.0625rem] leading-snug text-on-dark-muted">{s}</span>
               </li>
             ))}
           </ol>

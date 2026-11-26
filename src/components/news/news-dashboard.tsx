@@ -54,16 +54,16 @@ const TONE = {
   flat: { text: "text-amber-fg", bar: "bg-yellow", pill: "bg-butter text-amber-fg" },
 } as const;
 
-const pillBase = "inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold tracking-wide uppercase";
+const pillBase = "inline-block rounded-full px-2.5 py-0.5 text-[0.6875rem] font-bold tracking-wide uppercase";
 
 function Panel({ className = "", children }: { className?: string; children: ReactNode }) {
-  return <section className={cn("rounded-[24px] border border-line bg-white p-5 sm:p-6", className)}>{children}</section>;
+  return <section className={cn("rounded-[1.5rem] border border-line bg-white p-5 sm:p-6", className)}>{children}</section>;
 }
 function PanelTitle({ children }: { children: ReactNode }) {
   return <h3 className="mb-4 text-lg font-extrabold">{children}</h3>;
 }
 function Lbl({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={cn("text-[11px] font-semibold tracking-wider text-muted-foreground uppercase", className)}>{children}</div>;
+  return <div className={cn("text-[0.6875rem] font-semibold tracking-wider text-muted-foreground uppercase", className)}>{children}</div>;
 }
 
 function readLastTeam(): Sel {
@@ -191,7 +191,7 @@ export function NewsDashboard() {
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="rounded-[24px] border border-line bg-white p-4 sm:p-5">
+      <div className="rounded-[1.5rem] border border-line bg-white p-4 sm:p-5">
         <div className="flex flex-wrap items-center gap-2">
           {([["all", "All"], ...LEAGUES.map((l) => [l.key, l.label])] as [string, string][]).map(([k, lbl]) => (
             <button
@@ -263,7 +263,7 @@ function Search({
     setOpen(false);
   };
   return (
-    <div ref={box} className="relative min-w-[220px] flex-1">
+    <div ref={box} className="relative min-w-[13.75rem] flex-1">
       <SearchIcon className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-subtle" aria-hidden="true" />
       <input
         aria-label="Search for a team"
@@ -300,7 +300,7 @@ function Search({
               >
                 {t.logo ? <img src={t.logo} alt="" className="size-6 object-contain" /> : <span className="size-6" />}
                 <span className="flex-1">{t.name}</span>
-                <span className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
+                <span className="text-[0.6875rem] font-semibold tracking-wider text-muted-foreground uppercase">
                   {leagueOf(t.league).label}
                 </span>
               </button>
@@ -384,7 +384,7 @@ function Dashboard({ data }: { data: Data }) {
           </div>
           <div className="relative mt-3 h-2 rounded-full bg-cream">
             <div className={cn("absolute inset-y-0 left-0 rounded-full", TONE[dm.tone].bar)} style={{ width: `${dm.score}%` }} />
-            <div className="absolute -inset-y-[3px] left-1/2 w-px bg-ink/40" />
+            <div className="absolute -inset-y-[0.1875rem] left-1/2 w-px bg-ink/40" />
           </div>
           <Lbl className="mt-4 mb-1">What is moving demand</Lbl>
           <ul className="flex flex-col gap-1 text-sm">
@@ -420,7 +420,7 @@ function Dashboard({ data }: { data: Data }) {
             <div className="overflow-x-auto">
               <table className="w-full text-sm tabular-nums">
                 <thead>
-                  <tr className="text-left text-[11px] tracking-wider text-muted-foreground uppercase">
+                  <tr className="text-left text-[0.6875rem] tracking-wider text-muted-foreground uppercase">
                     <th className="py-1 pr-2 font-semibold">Date</th>
                     <th className="pr-2 font-semibold">Opponent</th>
                     <th className="pr-2 font-semibold">Result</th>

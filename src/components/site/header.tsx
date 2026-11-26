@@ -64,8 +64,8 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-cream/85 backdrop-blur-xl">
-      <Container className="flex h-16 items-center justify-between gap-4 sm:h-[72px]">
-        <Logo />
+      <Container className="flex h-16 items-center justify-between gap-4 sm:h-[4.5rem]">
+        <Logo className="shrink-0" />
 
         {/* Desktop navigation */}
         <nav aria-label="Main" className="hidden items-center gap-5 lg:flex">
@@ -75,7 +75,7 @@ export function Header() {
               link={link}
               className={(active) =>
                 cn(
-                  "inline-flex items-center gap-1 py-2.5 text-[15px] font-medium whitespace-nowrap transition-colors hover:text-link",
+                  "inline-flex items-center gap-1 py-2.5 text-[0.9375rem] font-medium whitespace-nowrap transition-colors hover:text-link",
                   active ? "font-bold text-link" : "text-ink"
                 )
               }
@@ -84,7 +84,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2.5">
-          <Cta href="/sell-season-tickets" variant="ghost" size="sm" className="hidden xl:inline-flex">
+          <Cta href="/sell-season-tickets" variant="ghost" size="sm" className="hidden 2xl:inline-flex">
             <Tag className="size-4" aria-hidden="true" />
             Sell Season Tickets
           </Cta>

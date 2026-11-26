@@ -81,7 +81,7 @@ function SaleStatus({ sale }: { sale: TicketGroup }) {
 function TransferPanel({ sale }: { sale: TicketGroup }) {
   const email = getTransferEmail(sale.primary_site);
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] bg-peach p-4 sm:px-5">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-[1.25rem] bg-peach p-4 sm:px-5">
       <p className="min-w-0">
         <span className="block text-sm font-semibold">Transfer to</span>
         <a href={`mailto:${email}`} className="font-bold break-all text-link hover:underline">

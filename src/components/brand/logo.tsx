@@ -22,7 +22,7 @@ export function Logo({ tone = "light", asLink = true, className }: LogoProps) {
         height={40}
         // Header logo is above the fold; the footer one can load lazily.
         loading={tone === "light" ? "eager" : "lazy"}
-        className="size-9 rounded-[10px] sm:size-10"
+        className="size-9 rounded-[0.625rem] sm:size-10"
       />
       <span
         className={cn(

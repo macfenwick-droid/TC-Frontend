@@ -29,7 +29,7 @@ export function GoogleButton({ onClick, disabled }: { onClick: () => void; disab
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-full border-[1.5px] border-line bg-white px-5 font-bold transition-colors hover:border-ink disabled:opacity-50"
+      className="flex min-h-[3.25rem] w-full items-center justify-center gap-3 rounded-full border-[1.5px] border-line bg-white px-5 font-bold transition-colors hover:border-ink disabled:opacity-50"
     >
       <GoogleMark />
       Continue with Google
@@ -140,8 +140,8 @@ export function LinkButton({ className, ...props }: ComponentProps<"button">) {
 export function AuthHeading({ title, children, as: H = "h2" }: { title: string; children?: ReactNode; as?: "h1" | "h2" }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <H className="text-[32px] leading-[1.05] font-extrabold sm:text-[38px]">{title}</H>
-      {children && <p className="text-[15px] text-muted-foreground">{children}</p>}
+      <H className="text-[2rem] leading-[1.05] font-extrabold sm:text-[2.375rem]">{title}</H>
+      {children && <p className="text-[0.9375rem] text-muted-foreground">{children}</p>}
     </div>
   );
 }

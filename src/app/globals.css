@@ -205,6 +205,19 @@
   html {
     @apply font-sans;
   }
+  /*
+   * Fluid scale for wide screens. Below 1536px nothing changes (1rem = 16px). From 1536px up,
+   * 1rem grows with the viewport, so the whole layout (all sizes are rem-based) scales up
+   * proportionally instead of sitting in a narrow centred column with big empty sides —
+   * this covers large monitors and zoomed-out browsers. Capped at 2.5x (ultra-wide screens).
+   * Keep new sizes in rem (e.g. text-[0.9375rem], not text-[15px]) so they scale too.
+   */
+  @media (min-width: 96rem) {
+    html {
+      /* 1.0417vw = 16px at 1536px wide */
+      font-size: min(1.0417vw, 40px);
+    }
+  }
   body {
     @apply bg-background text-foreground antialiased;
   }
