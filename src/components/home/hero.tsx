@@ -29,10 +29,6 @@ export function Hero() {
             Trusted by 50,000+ sellers
           </span>
 
-          <p className="animate-rise text-sm font-medium text-muted-foreground [animation-delay:0.05s]">
-            TicketCricket is a ticket reseller and secondary marketplace.
-          </p>
-
           <h1 className="animate-rise text-[3.25rem] leading-[0.95] font-extrabold tracking-[-0.04em] [animation-delay:0.1s] sm:text-7xl lg:text-[5.25rem]">
             Sell Your <br />
             Tickets. <br />

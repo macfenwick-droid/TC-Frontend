@@ -137,6 +137,16 @@
   --animate-pop: tc-pop 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   --animate-swing: tc-swing 3.2s ease-in-out infinite;
   --animate-drift: tc-drift 9s ease-in-out infinite;
+  --animate-marquee: tc-marquee 30s linear infinite;
+
+  @keyframes tc-marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
 
   @keyframes tc-rise {
     from {
