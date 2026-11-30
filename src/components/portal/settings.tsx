@@ -2,13 +2,13 @@
 
 import { useState, type FormEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { Loader2, Lock, Pencil, Plus, Trash2, User, Wallet } from "lucide-react";
+import { Loader2, Lock, Plus, User, Wallet } from "lucide-react";
 import { Cta } from "@/components/brand/cta";
 import { fieldClass, FieldLabel } from "@/components/brand/field";
 import { PasswordInput, errorMessage } from "@/components/auth/auth-ui";
 import { sellerKeys, usePayoutMethods } from "@/hooks/use-seller-data";
 import { useAuth } from "@/hooks/useAuth";
-import { api, type PayoutMethod } from "@/lib/api";
+import { api } from "@/lib/api";
 import { toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import { PortalPageHeader } from "./page-header";
@@ -176,26 +176,12 @@ function PasswordPanel() {
 function PayoutMethods() {
   const queryClient = useQueryClient();
   const methods = usePayoutMethods();
-  const [editing, setEditing] = useState<PayoutMethod | "new" | null>(null);
+  const [adding, setAdding] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [deleting, setDeleting] = useState<number | null>(null);
   const [settingDefault, setSettingDefault] = useState<number | null>(null);
 
   const refresh = () => queryClient.invalidateQueries({ queryKey: sellerKeys.payoutMethods });
   const list = methods.data ?? [];
-
-  const remove = async (id: number) => {
-    try {
-      setDeleting(id);
-      await api.deletePayoutMethod(id);
-      await refresh();
-      toast({ title: "Method Deleted", description: "Payout method has been removed." });
-    } catch (err) {
-      toast({ title: "Delete failed", description: errorMessage(err, "Try again later."), variant: "destructive" });
-    } finally {
-      setDeleting(null);
-    }
-  };
 
   const makeDefault = async (id: number) => {
     try {
@@ -216,15 +202,10 @@ function PayoutMethods() {
     }
     try {
       setSaving(true);
-      if (editing && editing !== "new") {
-        await api.updatePayoutMethod(editing.id, { company, account });
-        toast({ title: "Method Updated", description: "Payout method has been updated." });
-      } else {
-        await api.createPayoutMethod({ company, account, is_default: list.length === 0 });
-        toast({ title: "Method Added", description: "New payout method has been added." });
-      }
+      await api.createPayoutMethod({ company, account: account.trim(), is_default: list.length === 0 });
+      toast({ title: "Method Added", description: "New payout method has been added." });
       await refresh();
-      setEditing(null);
+      setAdding(false);
     } catch (err) {
       toast({ title: "Save failed", description: errorMessage(err, "Try again later."), variant: "destructive" });
     } finally {
@@ -246,76 +227,51 @@ function PayoutMethods() {
         <fieldset className="flex flex-col gap-3">
           <legend className="sr-only">Default payout method</legend>
           {list.map((m) => (
-            <div
+            <label
               key={m.id}
               className={cn(
-                "flex items-center justify-between gap-3 rounded-[1.25rem] border-[1.5px] p-4 transition-colors",
+                "flex cursor-pointer items-center gap-3 rounded-[1.25rem] border-[1.5px] p-4 transition-colors",
                 m.is_default ? "border-brand bg-mint" : "border-line bg-white hover:border-ink/30"
               )}
             >
-              <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-3">
-                <input
-                  type="radio"
-                  name="default-payout"
-                  checked={m.is_default}
-                  onChange={() => void makeDefault(m.id)}
-                  disabled={settingDefault === m.id || saving}
-                  className="size-5 shrink-0 accent-ink"
-                />
-                <span className="flex min-w-0 flex-col">
-                  <span className="flex items-center gap-2 font-bold">
-                    {m.company}
-                    {m.is_default && <span className="rounded-full bg-brand px-2 py-0.5 text-xs font-bold">Default</span>}
-                  </span>
-                  <span className="truncate text-sm text-muted-foreground">{m.account}</span>
+              <input
+                type="radio"
+                name="default-payout"
+                checked={m.is_default}
+                onChange={() => void makeDefault(m.id)}
+                disabled={settingDefault === m.id || saving}
+                className="size-5 shrink-0 accent-ink"
+              />
+              <span className="flex min-w-0 flex-col">
+                <span className="flex items-center gap-2 font-bold">
+                  {m.company}
+                  {m.is_default && <span className="rounded-full bg-brand px-2 py-0.5 text-xs font-bold">Default</span>}
                 </span>
-              </label>
-              <div className="flex shrink-0 gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setEditing(m)}
-                  disabled={saving || deleting === m.id}
-                  aria-label={`Edit ${m.company} ${m.account}`}
-                  className="grid size-10 place-items-center rounded-xl border border-line bg-white hover:bg-cream disabled:opacity-50"
-                >
-                  <Pencil className="size-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void remove(m.id)}
-                  disabled={saving || deleting === m.id}
-                  aria-label={`Delete ${m.company} ${m.account}`}
-                  className="grid size-10 place-items-center rounded-xl border border-line bg-white text-destructive hover:bg-peach disabled:opacity-50"
-                >
-                  {deleting === m.id ? (
-                    <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-                  ) : (
-                    <Trash2 className="size-4" aria-hidden="true" />
-                  )}
-                </button>
-              </div>
-            </div>
+                <span className="truncate text-sm text-muted-foreground">{m.account}</span>
+              </span>
+            </label>
           ))}
         </fieldset>
       )}
 
-      {editing ? (
+      <p className="text-sm text-muted-foreground">
+        For your security, saved payout methods can&apos;t be edited or deleted. Contact support if one needs correcting.
+      </p>
+
+      {adding ? (
         <PayoutMethodForm
-          key={editing === "new" ? "new" : editing.id}
-          title={editing === "new" ? "Add Payout Method" : "Edit Payout Method"}
-          initialPlatform={editing !== "new" && editing.company === "Venmo" ? "Venmo" : "PayPal"}
-          initialAccount={editing === "new" ? "" : editing.account}
+          title="Add Payout Method"
           platformLabels={{ PayPal: "PayPal", Venmo: "Venmo" }}
           placeholders={{ PayPal: "Email or username", Venmo: "Username or phone" }}
           saving={saving}
           saveLabel="Save"
           cancelLabel="Cancel"
           onSave={(company, account) => void save(company, account)}
-          onCancel={() => setEditing(null)}
+          onCancel={() => setAdding(false)}
         />
       ) : (
         <div className="border-t border-line pt-4">
-          <Cta onClick={() => setEditing("new")}>
+          <Cta onClick={() => setAdding(true)}>
             <Plus className="size-4" aria-hidden="true" />
             Add Payout Method
           </Cta>

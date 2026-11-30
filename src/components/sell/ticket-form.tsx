@@ -5,8 +5,10 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, Calendar, Loader2, MapPin, Plus, Search, X } from "lucide-react";
 import { AuthModal } from "@/components/auth/auth-modal";
 import { Cta } from "@/components/brand/cta";
+import { PayoutMethodPicker, resolvePayoutId } from "@/components/portal/payout-method-picker";
 import { CommandGroup, CommandItem } from "@/components/ui/command";
 import { Checkbox } from "@/components/ui/checkbox";
+import { usePayoutMethods } from "@/hooks/use-seller-data";
 import { useAuth } from "@/hooks/useAuth";
 import { api, ApiError, type SellEvent, type SellSection } from "@/lib/api";
 import { getStoredGclid } from "@/lib/attribution";
@@ -20,8 +22,8 @@ import { ComboBox, FieldLabel, StepHeading, StepProgress, fieldClass, toQuantity
 import { handleSubmitError, trackSubmitted } from "./submit";
 
 /**
- * Port of the current site's TicketForm: 2 steps (event → seats), event search via
- * findticker with a manual fallback, sign-in on submit, then /thank-you.
+ * Port of the current site's TicketForm: 3 steps (event → seats → payout), event search via
+ * findticker with a manual fallback, sign-in before the payout step, then /thank-you.
  */
 
 interface FormData {
@@ -75,7 +77,10 @@ export function TicketForm() {
   const [showCustomPrimarySite, setShowCustomPrimarySite] = useState(false);
   const [showCustomState, setShowCustomState] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
-  const [pendingSubmit, setPendingSubmit] = useState(false);
+  const [pendingAction, setPendingAction] = useState<"payout" | "submit" | null>(null);
+  const [pickedPayout, setPickedPayout] = useState<number | null>(null);
+  const payouts = usePayoutMethods();
+  const payoutId = resolvePayoutId(payouts.data, pickedPayout);
 
   // event search (findticker)
   const [eventQuery, setEventQuery] = useState("");
@@ -230,9 +235,19 @@ export function TicketForm() {
 
   const nextStep = () => {
     if (validateStep(step)) {
-      // Load sections when we reach step 2 with a searched event.
-      if (hasFtEvent && sections === null && !loadingSections) loadSections(formData.findtickerEventId);
-      setStep(2);
+      if (step === 1) {
+        // Load sections when we reach step 2 with a searched event.
+        if (hasFtEvent && sections === null && !loadingSections) loadSections(formData.findtickerEventId);
+        setStep(2);
+        return;
+      }
+      // Payout methods belong to an account, so sign in before the payout step.
+      if (!user && !loading) {
+        setPendingAction("payout");
+        setAuthModalOpen(true);
+        return;
+      }
+      setStep(3);
     } else {
       toast({
         title: mode === "search" && step === 1 ? "Pick your event" : "Missing Information",
@@ -245,11 +260,15 @@ export function TicketForm() {
     }
   };
 
-  const prevStep = () => setStep(1);
+  const prevStep = () => setStep((s) => s - 1);
 
   const persistTicketGroup = async () => {
     if (!validateStep(2)) {
       toast({ title: "Missing Information", description: "Please fill in all required fields.", variant: "destructive" });
+      return;
+    }
+    if (!payoutId) {
+      toast({ title: "Select a payout method", variant: "destructive" });
       return;
     }
     try {
@@ -268,6 +287,7 @@ export function TicketForm() {
         primary_site: formData.primarySite || null,
         findticker_event_id: formData.findtickerEventId || null,
         gclid: getStoredGclid(),
+        payout_method_id: payoutId,
       });
       saveSubmission({
         kind: "single",
@@ -291,7 +311,7 @@ export function TicketForm() {
       // Session died between loading the form and submitting it: sign in again, then
       // the effect below resubmits.
       if (handleSubmitError(error, "tickets") === "reauth") {
-        setPendingSubmit(true);
+        setPendingAction("submit");
         setAuthModalOpen(true);
       }
     } finally {
@@ -301,32 +321,25 @@ export function TicketForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (step === 1) {
+    if (step < 3) {
       nextStep();
-      return;
-    }
-    if (!validateStep(2)) {
-      toast({ title: "Missing Information", description: "Please fill in all required fields.", variant: "destructive" });
-      return;
-    }
-    if (!user && !loading) {
-      setPendingSubmit(true);
-      setAuthModalOpen(true);
       return;
     }
     void persistTicketGroup();
   };
 
-  // Submit right after the visitor signs in from the modal.
-  const submitAfterSignIn = useEffectEvent(() => {
+  // Right after the visitor signs in from the modal: open the payout step, or resubmit.
+  const continueAfterSignIn = useEffectEvent(() => {
+    const action = pendingAction;
     setAuthModalOpen(false);
-    setPendingSubmit(false);
-    void persistTicketGroup();
+    setPendingAction(null);
+    if (action === "payout") setStep(3);
+    else void persistTicketGroup();
   });
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reacts to sign-in finishing (auth state is external to this form)
-    if (pendingSubmit && user) submitAfterSignIn();
-  }, [pendingSubmit, user]);
+    if (pendingAction && user) continueAfterSignIn();
+  }, [pendingAction, user]);
 
   const stateLabel = formData.state
     ? STATES_AND_PROVINCES.find((s) => s.value === formData.state || s.label === formData.state)?.label || formData.state
@@ -334,7 +347,7 @@ export function TicketForm() {
 
   return (
     <>
-      <StepProgress steps={["Event", "Seats"]} current={step} />
+      <StepProgress steps={["Event", "Seats", "Payout"]} current={step} />
 
       <form
         onSubmit={handleSubmit}
@@ -692,6 +705,16 @@ export function TicketForm() {
           </div>
         )}
 
+        {step === 3 && (
+          <div className="flex flex-col gap-5">
+            <StepHeading title="Payout Method" subtitle="Where should we send your money?" />
+            <PayoutMethodPicker selectedId={payoutId} onSelect={setPickedPayout} />
+            <p className="text-sm text-muted-foreground">
+              The payout method can&apos;t be changed after you submit this order.
+            </p>
+          </div>
+        )}
+
         <div className="flex items-center justify-between gap-3 border-t border-line pt-6">
           {step > 1 ? (
             <button
@@ -705,8 +728,8 @@ export function TicketForm() {
           ) : (
             <span />
           )}
-          <Cta type="submit" size="lg" withArrow disabled={isSubmitting}>
-            {step < 2 ? "Continue" : isSubmitting ? "Submitting..." : "Get My Offer"}
+          <Cta type="submit" size="lg" withArrow disabled={isSubmitting || (step === 3 && !payoutId)}>
+            {step < 3 ? "Continue" : isSubmitting ? "Submitting..." : "Get My Offer"}
           </Cta>
         </div>
       </form>

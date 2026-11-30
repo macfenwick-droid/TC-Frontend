@@ -296,6 +296,7 @@ export const api = {
     is_season_ticket?: boolean;
     gclid?: string | null;
     findticker_event_id?: string | null;
+    payout_method_id: number;
   }) =>
     request<{ id: number; ticket_group_id: number }>("/ticket-groups", { method: "POST", body: json(payload) }),
 
@@ -308,6 +309,7 @@ export const api = {
     face_value: number;
     games: Array<{ name: string; date: string; time: string; venue: string; state: string }>;
     gclid?: string | null;
+    payout_method_id: number;
   }) =>
     request<{ ticket_group_ids: number[] }>("/ticket-groups/season", { method: "POST", body: json(payload) }),
 
@@ -323,9 +325,6 @@ export const api = {
   listPayoutMethods: () => request<PayoutMethod[]>("/payout-methods", { method: "GET" }),
   createPayoutMethod: (payload: { company: string; account: string; is_default?: boolean }) =>
     request<PayoutMethod>("/payout-methods", { method: "POST", body: json(payload) }),
-  updatePayoutMethod: (id: number, payload: { company?: string; account?: string; is_default?: boolean }) =>
-    request<PayoutMethod>(`/payout-methods/${id}`, { method: "PATCH", body: json(payload) }),
-  deletePayoutMethod: (id: number) => request(`/payout-methods/${id}`, { method: "DELETE" }),
   setDefaultPayoutMethod: (id: number) =>
     request<PayoutMethod>(`/payout-methods/${id}/default`, { method: "POST" }),
 

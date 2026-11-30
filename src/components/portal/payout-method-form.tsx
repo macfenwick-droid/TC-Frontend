@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useId, useState } from "react";
 import { fieldClass, FieldLabel } from "@/components/brand/field";
 import { Cta } from "@/components/brand/cta";
 import { cn } from "@/lib/utils";
@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils";
 export type PayoutPlatform = "PayPal" | "Venmo";
 
 /**
- * Add / edit a payout method: platform toggle + account. Used by Settings and the offer
- * payout picker; each passes the current site's own labels, placeholders and toasts.
+ * Add a payout method: platform toggle + account. A plain group (not a <form>) so it can sit
+ * inside the sell form; Enter in the account field saves.
  */
 export function PayoutMethodForm({
   title,
@@ -38,13 +38,14 @@ export function PayoutMethodForm({
   const [account, setAccount] = useState(initialAccount);
   const id = useId();
 
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    onSave(platform, account);
-  };
+  const submit = () => onSave(platform, account);
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-4 rounded-[1.5rem] border-[1.5px] border-dashed border-ink/40 bg-cream p-5">
+    <div
+      role="group"
+      aria-labelledby={`${id}-title`}
+      className="flex flex-col gap-4 rounded-[1.5rem] border-[1.5px] border-dashed border-ink/40 bg-cream p-5"
+    >
       <p className="font-bold" id={`${id}-title`}>
         {title}
       </p>
@@ -76,6 +77,12 @@ export function PayoutMethodForm({
           id={`${id}-account`}
           value={account}
           onChange={(e) => setAccount(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              submit();
+            }
+          }}
           placeholder={placeholders[platform]}
           className={cn(fieldClass, "bg-white")}
           autoFocus
@@ -85,10 +92,10 @@ export function PayoutMethodForm({
         <Cta variant="ghost" size="sm" onClick={onCancel} disabled={saving}>
           {cancelLabel}
         </Cta>
-        <Cta type="submit" size="sm" disabled={saving}>
+        <Cta size="sm" onClick={submit} disabled={saving}>
           {saving ? "Saving..." : saveLabel}
         </Cta>
       </div>
-    </form>
+    </div>
   );
 }

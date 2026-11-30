@@ -5,7 +5,9 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, Check } from "lucide-react";
 import { AuthModal } from "@/components/auth/auth-modal";
 import { Cta } from "@/components/brand/cta";
+import { PayoutMethodPicker, resolvePayoutId } from "@/components/portal/payout-method-picker";
 import { TEAMS, type Team } from "@/data/teams";
+import { usePayoutMethods } from "@/hooks/use-seller-data";
 import { useAuth } from "@/hooks/useAuth";
 import { api } from "@/lib/api";
 import { getStoredGclid } from "@/lib/attribution";
@@ -15,7 +17,7 @@ import { cn } from "@/lib/utils";
 import { ComboBox, FieldLabel, StepHeading, StepProgress, fieldClass, toQuantity } from "./form-bits";
 import { handleSubmitError, trackSubmitted } from "./submit";
 
-/** Port of the current site's SeasonTicketForm: seats → pick games → sign in → submit. */
+/** Port of the current site's SeasonTicketForm: seats → pick games → sign in → payout → submit. */
 
 interface SeasonFormData {
   team: string;
@@ -58,7 +60,10 @@ export function SeasonTicketForm() {
   const [selectedGames, setSelectedGames] = useState<string[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
-  const [pendingSubmit, setPendingSubmit] = useState(false);
+  const [pendingAction, setPendingAction] = useState<"payout" | "submit" | null>(null);
+  const [pickedPayout, setPickedPayout] = useState<number | null>(null);
+  const payouts = usePayoutMethods();
+  const payoutId = resolvePayoutId(payouts.data, pickedPayout);
 
   const selectedTeam: Team | undefined = TEAMS.find((t) => t.name === formData.team);
   const games = selectedTeam?.games.filter((g) => g.time) ?? [];
@@ -89,6 +94,10 @@ export function SeasonTicketForm() {
       toast({ title: "No Games Selected", description: "Please select at least one game.", variant: "destructive" });
       return;
     }
+    if (!payoutId) {
+      toast({ title: "Select a payout method", variant: "destructive" });
+      return;
+    }
     const picked = selectedTeam?.games.filter((g) => selectedGames.includes(g.id)) ?? [];
     try {
       setIsSubmitting(true);
@@ -101,6 +110,7 @@ export function SeasonTicketForm() {
         face_value: Number(formData.faceValue),
         games: picked.map((g) => ({ name: g.name, date: g.date, time: g.time, venue: g.venue, state: g.state })),
         gclid: getStoredGclid(),
+        payout_method_id: payoutId,
       });
       saveSubmission({
         kind: "season",
@@ -125,7 +135,7 @@ export function SeasonTicketForm() {
       router.push("/thank-you");
     } catch (error) {
       if (handleSubmitError(error, "season tickets") === "reauth") {
-        setPendingSubmit(true);
+        setPendingAction("submit");
         setAuthModalOpen(true);
       }
     } finally {
@@ -139,33 +149,41 @@ export function SeasonTicketForm() {
       nextStep();
       return;
     }
-    if (!validateStep2()) {
-      toast({ title: "No Games Selected", description: "Please select at least one game.", variant: "destructive" });
-      return;
-    }
-    if (!user && !loading) {
-      setPendingSubmit(true);
-      setAuthModalOpen(true);
+    if (step === 2) {
+      if (!validateStep2()) {
+        toast({ title: "No Games Selected", description: "Please select at least one game.", variant: "destructive" });
+        return;
+      }
+      // Payout methods belong to an account, so sign in before the payout step.
+      if (!user && !loading) {
+        setPendingAction("payout");
+        setAuthModalOpen(true);
+        return;
+      }
+      setStep(3);
       return;
     }
     void persistSeasonTickets();
   };
 
-  const submitAfterSignIn = useEffectEvent(() => {
+  // Right after the visitor signs in from the modal: open the payout step, or resubmit.
+  const continueAfterSignIn = useEffectEvent(() => {
+    const action = pendingAction;
     setAuthModalOpen(false);
-    setPendingSubmit(false);
-    void persistSeasonTickets();
+    setPendingAction(null);
+    if (action === "payout") setStep(3);
+    else void persistSeasonTickets();
   });
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reacts to sign-in finishing (auth state is external to this form)
-    if (pendingSubmit && user) submitAfterSignIn();
-  }, [pendingSubmit, user]);
+    if (pendingAction && user) continueAfterSignIn();
+  }, [pendingAction, user]);
 
   const allSelected = games.length > 0 && selectedGames.length === games.length;
 
   return (
     <>
-      <StepProgress steps={["Your Seats", "Pick Games"]} current={step} />
+      <StepProgress steps={["Your Seats", "Pick Games", "Payout"]} current={step} />
 
       <form
         onSubmit={handleSubmit}
@@ -321,11 +339,21 @@ export function SeasonTicketForm() {
           </div>
         )}
 
+        {step === 3 && (
+          <div className="flex flex-col gap-5">
+            <StepHeading title="Payout Method" subtitle="Where should we send your money?" />
+            <PayoutMethodPicker selectedId={payoutId} onSelect={setPickedPayout} />
+            <p className="text-sm text-muted-foreground">
+              The payout method can&apos;t be changed after you submit these orders.
+            </p>
+          </div>
+        )}
+
         <div className="flex items-center justify-between gap-3 border-t border-line pt-6">
           {step > 1 ? (
             <button
               type="button"
-              onClick={() => setStep(1)}
+              onClick={() => setStep((s) => s - 1)}
               className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 font-bold hover:bg-cream"
             >
               <ArrowLeft className="size-4" aria-hidden="true" />
@@ -334,8 +362,13 @@ export function SeasonTicketForm() {
           ) : (
             <span />
           )}
-          <Cta type="submit" size="lg" withArrow disabled={step === 2 && (isSubmitting || selectedGames.length === 0)}>
-            {step < 2 ? "Continue" : isSubmitting ? "Submitting..." : "Get My Offers"}
+          <Cta
+            type="submit"
+            size="lg"
+            withArrow
+            disabled={(step === 2 && selectedGames.length === 0) || (step === 3 && (isSubmitting || !payoutId))}
+          >
+            {step < 3 ? "Continue" : isSubmitting ? "Submitting..." : "Get My Offers"}
           </Cta>
         </div>
       </form>

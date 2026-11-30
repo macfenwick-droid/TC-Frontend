@@ -65,7 +65,7 @@ describe("expired access token", () => {
       "POST /auth/refresh": [{ status: 200, body: {} }],
     });
 
-    const payload = { event_name: "Test", event_date: "2026-09-01", venue: "V", state: "CA", section: "1", row: "A", quantity: 2, is_restricted_view: false };
+    const payload = { event_name: "Test", event_date: "2026-09-01", venue: "V", state: "CA", section: "1", row: "A", quantity: 2, is_restricted_view: false, payout_method_id: 1 };
     const result = await api.createTicketGroup(payload as Parameters<typeof api.createTicketGroup>[0]);
 
     expect(result).toEqual({ ticket_group_id: 7 });
@@ -191,6 +191,7 @@ describe("401s that are not an expired session", () => {
         row: "A",
         quantity: 2,
         is_restricted_view: false,
+        payout_method_id: 1,
       })
       .catch((e) => e);
 

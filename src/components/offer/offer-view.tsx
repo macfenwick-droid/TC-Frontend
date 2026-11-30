@@ -37,7 +37,11 @@ export function OfferView() {
   const data = offer.data;
   const tg = data?.ticket_group;
   const quote = data?.quote;
-  const isVenmo = defaultPayoutMethod(payouts.data)?.company === "Venmo";
+  const lockedPayoutId = tg?.payout_method_id ?? null;
+  const payoutMethod = lockedPayoutId
+    ? payouts.data?.find((m) => m.id === lockedPayoutId)
+    : defaultPayoutMethod(payouts.data);
+  const isVenmo = payoutMethod?.company === "Venmo";
 
   const settle = () => queryClient.invalidateQueries({ queryKey: ["ticket-groups"] });
 
@@ -129,8 +133,11 @@ export function OfferView() {
                   value: `Sec ${tg.section || "—"}, Row ${tg.row || "—"}${formatSeats(tg.seat_numbers) ? ` · ${formatSeats(tg.seat_numbers)}` : ""}`,
                 },
                 { label: "Offer Status", value: quote.status, highlight: true },
+                ...(lockedPayoutId && payoutMethod
+                  ? [{ label: "Payout To", value: `${payoutMethod.company} · ${payoutMethod.account}`, wide: true }]
+                  : []),
               ].map((item) => (
-                <div key={item.label} className="rounded-[1.25rem] border border-line p-4">
+                <div key={item.label} className={cn("rounded-[1.25rem] border border-line p-4", "wide" in item && "col-span-2")}>
                   <dt className="text-xs font-bold tracking-wider text-muted-foreground uppercase">{item.label}</dt>
                   <dd className={cn("mt-1 text-lg font-extrabold break-words", item.highlight && "text-amber-fg capitalize")}>
                     {item.value}
@@ -167,8 +174,8 @@ export function OfferView() {
                   <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                   <span>
                     <b>Venmo 3% surcharge applies.</b> Your payout will be{" "}
-                    <b>{money(Number(quote.total_price) * VENMO_RATE)}</b> instead of {money(Number(quote.total_price))}. To
-                    receive the full amount, switch to PayPal in your payout settings.
+                    <b>{money(Number(quote.total_price) * VENMO_RATE)}</b> instead of {money(Number(quote.total_price))}.
+                    {!lockedPayoutId && " To receive the full amount, switch to PayPal in your payout settings."}
                   </span>
                 </p>
               ) : (
@@ -181,7 +188,7 @@ export function OfferView() {
             <div className="flex flex-col gap-3 p-6 sm:flex-row sm:p-8">
               <button
                 type="button"
-                onClick={() => setPayoutOpen(true)}
+                onClick={() => (lockedPayoutId ? void accept() : setPayoutOpen(true))}
                 disabled={acting !== null}
                 className="inline-flex min-h-14 flex-1 items-center justify-center gap-2 rounded-full bg-brand text-lg font-extrabold text-ink shadow-[0_14px_30px_-14px_rgba(43,212,125,0.9)] transition-transform hover:-translate-y-0.5 disabled:opacity-60"
               >
