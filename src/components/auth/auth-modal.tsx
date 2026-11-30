@@ -71,8 +71,8 @@ function AuthFlow({ onDone }: { onDone: () => void }) {
     try {
       setLoading(true);
       setStep((await checkEmail(email)) ? "login" : "signup");
-    } catch {
-      toast({ title: "Error checking email", variant: "destructive" });
+    } catch (error) {
+      toast({ title: "Error checking email", description: errorMessage(error, "Please try again."), variant: "destructive" });
     } finally {
       setLoading(false);
     }
