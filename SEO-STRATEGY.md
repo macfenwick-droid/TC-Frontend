@@ -19,21 +19,23 @@ Found 2026-12-07: production (www.ticketcricket.co) is live on this Next.js app 
 | Canonical / og:url | `https://ticketcricket.co` (redirects to www) | `https://www.ticketcricket.co` |
 | GA4 / Google Ads / TikTok scripts | not loaded | loaded |
 
-- [ ] 👤 Vercel → TC-Frontend project → Settings → Environment Variables → **Production**:
+- [x] 👤 Vercel → TC-Frontend project → Settings → Environment Variables → **Production**:
   - `NEXT_PUBLIC_ALLOW_INDEXING` = `true`
   - `NEXT_PUBLIC_ENABLE_TRACKING` = `true`
   - `NEXT_PUBLIC_SITE_URL` = `https://www.ticketcricket.co`
-- [ ] 👤 Redeploy production (`NEXT_PUBLIC_*` values are baked in at build time).
-- [ ] Verify live: no `noindex`, robots.txt allows `/`, canonical is `https://www.ticketcricket.co`,
+- [x] 👤 Redeploy production (`NEXT_PUBLIC_*` values are baked in at build time).
+- [x] Verify live (2026-12-07): no `noindex`, robots.txt allows `/`, canonical is `https://www.ticketcricket.co`,
       tracking scripts present (GA4 DebugView / TikTok Pixel Helper).
 - [x] Code default canonical host → `https://www.ticketcricket.co` (`src/config/site.ts`).
 - [x] Old `/admin` URLs redirect to `admin.ticketcricket.co` (were 404).
+- [x] Old `/legal/privacy-policy` + `/legal/terms*` (known to Google, were 404) → Termly. *(uncommitted)*
+- [x] Removed `Host:` line from robots.txt (Googlebot ignores it; GSC warning). *(uncommitted)*
 - [x] Old site URLs checked: `/`, `/sell`, `/sell-season-tickets`, `/how-it-works`, `/faq`,
       `/contact`, `/news` = 200; `/privacy`, `/terms` → Termly; `/offer/:token/*` → `/offer/:token`.
-- [ ] 👤 Google Search Console: add a **Domain** property for `ticketcricket.co` (DNS TXT record —
+- [x] 👤 Google Search Console: add a **Domain** property for `ticketcricket.co` (DNS TXT record —
       covers apex + www). Submit `https://www.ticketcricket.co/sitemap.xml`.
-- [ ] 👤 URL Inspection → Request indexing: `/`, `/sell`, `/sell-season-tickets`, `/how-it-works`, `/faq`.
-- [ ] 👤 Bing Webmaster Tools: import the site from Search Console, submit the sitemap.
+- [~] 👤 URL Inspection → Request indexing: `/`, `/sell`, `/sell-season-tickets`, `/how-it-works`, `/faq`.
+- [x] 👤 Bing Webmaster Tools: import the site from Search Console, submit the sitemap.
 - [ ] Baseline audit: `/seo audit https://www.ticketcricket.co` (after the redeploy).
 
 ## Phase 1 — Foundation (weeks 1–4)

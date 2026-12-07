@@ -23,6 +23,6 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [{ userAgent: "*", allow: "/", disallow: PRIVATE_PATHS }],
     sitemap: `${siteConfig.url}/sitemap.xml`,
-    host: siteConfig.url,
+    // No `host:` line — Googlebot ignores it (Search Console flags it as a warning).
   };
 }

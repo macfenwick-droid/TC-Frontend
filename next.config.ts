@@ -43,6 +43,9 @@ const nextConfig: NextConfig = {
       // Privacy Policy and Terms live on Termly (the old app opened them from these routes).
       { source: "/privacy", destination: legalUrls.privacy, permanent: false },
       { source: "/terms", destination: legalUrls.terms, permanent: false },
+      // Older legal URLs Google still knows about (Search Console lists /legal/privacy-policy).
+      { source: "/legal/privacy-policy", destination: legalUrls.privacy, permanent: false },
+      { source: "/legal/:slug(terms|terms-of-service|terms-and-conditions)", destination: legalUrls.terms, permanent: false },
       // The admin portal moved to its own subdomain (D6); old /admin bookmarks would 404.
       { source: "/admin/:path*", destination: "https://admin.ticketcricket.co/admin/:path*", permanent: false },
       { source: "/admin", destination: "https://admin.ticketcricket.co/admin", permanent: false },
