@@ -188,7 +188,7 @@ Status legend: `[ ]` todo · `[~]` in progress · `[x]` done
 |---|---|---|
 | `API_PROXY_TARGET` | `https://ticket-cricket-be.onrender.com` | server-only; `/api/*` is proxied here |
 | `NEXT_PUBLIC_API_BASE_URL` | `/api` | keep `/api` so cookies stay first-party |
-| `NEXT_PUBLIC_SITE_URL` | `https://ticketcricket.co` | canonical/OG/sitemap URLs — use the production domain on **every** deployment. (Google OAuth returns to the current domain, not this.) |
+| `NEXT_PUBLIC_SITE_URL` | `https://www.ticketcricket.co` | canonical/OG/sitemap URLs — use the production domain on **every** deployment. Must be `www`: Vercel redirects the apex to www. (Google OAuth returns to the current domain, not this.) |
 | `NEXT_PUBLIC_SUPABASE_URL` | `https://<project>.supabase.co` | Google OAuth |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | — | Google OAuth |
 | `NEXT_PUBLIC_ALLOW_INDEXING` | `true` only on prod after cutover | D11 |
@@ -207,5 +207,5 @@ Status legend: `[ ]` todo · `[~]` in progress · `[x]` done
 6. Set `NEXT_PUBLIC_ALLOW_INDEXING=true` and `NEXT_PUBLIC_ENABLE_TRACKING=true` on the new
    production project, redeploy. (To test tracking before cutover, set the tracking flag on
    a preview only and check GA4 DebugView / TikTok Pixel Helper.)
-7. Search Console: submit `https://ticketcricket.co/sitemap.xml`.
+7. Search Console: submit `https://www.ticketcricket.co/sitemap.xml`.
 8. Later (optional): old app redirects non-`/admin` paths to `ticketcricket.co`.

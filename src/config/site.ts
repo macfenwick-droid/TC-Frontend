@@ -3,7 +3,9 @@
  * change only with the owner's OK, it is business content.
  */
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://ticketcricket.co").replace(/\/+$/, "");
+// Canonical host is www: Vercel redirects the apex (ticketcricket.co) to www.ticketcricket.co,
+// so canonical/OG/sitemap URLs must point at www or Google sees them as redirecting URLs.
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.ticketcricket.co").replace(/\/+$/, "");
 
 export const siteConfig = {
   name: "TicketCricket",
