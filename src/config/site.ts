@@ -24,10 +24,14 @@ export const siteConfig = {
     transfersEmail: "transfers@ticketcricket.co",
   },
 
-  /** New Trustpilot badge only. Existing "4.9" seller ratings from the current site stay as-is. */
+  /**
+   * Trustpilot profile URL, used only as Organization `sameAs` in JSON-LD.
+   * Do NOT show a Trustpilot rating, stars or review count on the site: Trustpilot flagged our homemade
+   * badge as an unofficial widget (2026-12-07). Only official TrustBoxes from the Trustpilot Business
+   * account ("Share & promote") are allowed; on the free plan that's the Review Collector.
+   */
   trustpilot: {
     url: "https://www.trustpilot.com/review/ticketcricket.co",
-    rating: 4.5,
   },
 
   sellerRating: "4.9",

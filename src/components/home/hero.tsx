@@ -1,7 +1,6 @@
 import { BadgeCheck, Check, Clock, DollarSign, Music, Percent, Star, Zap } from "lucide-react";
 import { Container } from "@/components/brand/container";
 import { Cta } from "@/components/brand/cta";
-import { TrustpilotBadge } from "@/components/brand/trustpilot-badge";
 
 // Copy from the current site's Hero (business content — keep verbatim).
 const trustStrip = [
@@ -64,8 +63,6 @@ export function Hero() {
               </li>
             ))}
           </ul>
-
-          <TrustpilotBadge className="animate-rise [animation-delay:0.6s]" />
         </div>
 
         <HeroVisual />

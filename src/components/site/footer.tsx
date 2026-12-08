@@ -3,7 +3,6 @@ import { cacheLife } from "next/cache";
 import { MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/brand/container";
 import { Logo } from "@/components/brand/logo";
-import { TrustpilotBadge } from "@/components/brand/trustpilot-badge";
 import { footerNav } from "@/config/nav";
 import { siteConfig } from "@/config/site";
 
@@ -33,7 +32,6 @@ export function Footer() {
             <p className="text-[0.9375rem] leading-relaxed text-on-dark-muted">
               The fastest way to sell your tickets. Get instant offers and cash in minutes.
             </p>
-            <TrustpilotBadge tone="dark" />
           </div>
 
           <div className="flex flex-wrap gap-x-16 gap-y-10">
