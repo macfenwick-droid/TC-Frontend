@@ -40,6 +40,8 @@ const nextConfig: NextConfig = {
         destination: "/offer/:token",
         permanent: false,
       },
+      // Old Google Ads display path; the page never existed in this app (404).
+      { source: "/sell/tickets", destination: "/sell", permanent: true },
       // Privacy Policy and Terms live on Termly (the old app opened them from these routes).
       { source: "/privacy", destination: legalUrls.privacy, permanent: false },
       { source: "/terms", destination: legalUrls.terms, permanent: false },

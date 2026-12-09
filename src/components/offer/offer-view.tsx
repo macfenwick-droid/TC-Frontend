@@ -10,7 +10,8 @@ import { errorMessage } from "@/components/auth/auth-ui";
 import { LoadingState } from "@/components/portal/states";
 import { sellerKeys, usePayoutMethods, useQuote } from "@/hooks/use-seller-data";
 import { api } from "@/lib/api";
-import { googleAds } from "@/lib/gtag";
+import { useAuth } from "@/hooks/useAuth";
+import { googleAds, setUserData } from "@/lib/gtag";
 import { VENMO_RATE, defaultPayoutMethod, formatCountdown, formatEventDateTime, formatSeats, money } from "@/lib/sales";
 import { toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
@@ -29,6 +30,7 @@ export function OfferView() {
   const ticketGroupId = Number(token) || 0;
   const router = useRouter();
   const queryClient = useQueryClient();
+  const { user } = useAuth();
   const offer = useQuote(ticketGroupId);
   const payouts = usePayoutMethods();
   const [acting, setActing] = useState<"accept" | "reject" | null>(null);
@@ -69,6 +71,8 @@ export function OfferView() {
       const resp = await api.acceptQuote(quote.id);
       queryClient.setQueryData(sellerKeys.quote(ticketGroupId), resp);
       void settle();
+      // Enhanced conversions: attach the seller's data before the sale conversion.
+      if (user) setUserData(user);
       googleAds.saleCompleted({ value: Number(quote.total_price), currency: "USD", transactionId: String(quote.id) });
       toast({ title: "Offer accepted" });
       router.push("/active-sales");

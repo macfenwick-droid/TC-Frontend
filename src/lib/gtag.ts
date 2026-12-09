@@ -15,8 +15,22 @@ type ConversionParams = {
   transactionId?: string;
 };
 
+// Remembers (per browser tab session) which transaction IDs were already reported, so a
+// double click, re-render or retry can't send the same conversion twice. Storage can throw
+// (e.g. blocked storage); then we still fire and rely on Google's transaction_id dedupe.
+const alreadyReported = (key: string): boolean => {
+  try {
+    if (sessionStorage.getItem(key)) return true;
+    sessionStorage.setItem(key, "1");
+  } catch {
+    // ignore
+  }
+  return false;
+};
+
 const reportConversion = (label: string, params: ConversionParams = {}) => {
   if (typeof window === "undefined" || !window.gtag || !label || label.startsWith("REPLACE_WITH")) return;
+  if (params.transactionId && alreadyReported(`tc_conv_${label}_${params.transactionId}`)) return;
   window.gtag("event", "conversion", {
     send_to: `${GOOGLE_ADS_ID}/${label}`,
     ...(params.value !== undefined ? { value: params.value } : {}),
