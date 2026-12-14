@@ -54,8 +54,10 @@ Found 2026-12-07: production (www.ticketcricket.co) is live on this Next.js app 
 - [x] Sitemap: `lastModified` per page (bump the date when a page's content changes), new pages added.
 - [x] Removed the unofficial Trustpilot badge (Trustpilot brand-guidelines notice, 2026-12-07). Don't show
       Trustpilot stars/score unless it's an official TrustBox.
-- [ ] Core Web Vitals — Google's keyless PageSpeed quota is still exhausted. 👤 Run
-      https://pagespeed.web.dev/ on the home page, or add a Google API key (`/seo google setup`).
+- [~] Core Web Vitals — PageSpeed 2026-12-14 (home): mobile 91, desktop 79. LCP 1.1 s / 0.3 s, CLS 0.001 (good).
+      Only weak metric: Total Blocking Time 380 ms mobile / 480 ms desktop, ~80% from gtag.js + TikTok pixel.
+      Fix: load both after page load/idle (`tracking-scripts.tsx`); events queue on the stubs, nothing lost.
+      Local test: TBT ~466 → ~148 ms. 👤 Re-run PageSpeed after deploy to confirm.
 - [ ] 👤 Brand SERP: "TicketCricket" search shows Trustpilot, not the site.
   - [ ] Google Business Profile (Seattle, WA, same phone / hours as the site).
   - [ ] Official social profiles → add their URLs to Organization `sameAs` in `json-ld.tsx`.
