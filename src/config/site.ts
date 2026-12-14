@@ -13,8 +13,12 @@ export const siteConfig = {
   // Verbatim from the current site's index.html (secondary-market disclosure).
   description:
     "TicketCricket is a secondary ticket marketplace. Prices are set by sellers and may be above or below face value.",
-  twitterHandle: "@TicketCricket",
-  logo: "/logo.png",
+  // No X (Twitter) account yet (2026-12-15). When one exists, add `twitterHandle` and set `twitter.site`
+  // in src/app/layout.tsx + src/lib/seo.ts, and add the profile URL to `social`.
+  /** Square brand mark (Organization logo in JSON-LD, header/footer). All brand files: public/brand/. */
+  logo: "/brand/ticketcricket-mark-512.png",
+  /** Social share card (og:image / twitter:image), 1200×630, from the design team. */
+  shareImage: "/brand/link-preview-1200x630.png",
 
   contact: {
     phone: "253-213-0319",
@@ -32,6 +36,14 @@ export const siteConfig = {
    */
   trustpilot: {
     url: "https://www.trustpilot.com/review/ticketcricket.co",
+  },
+
+  /** Official social profiles (from the owner, 2026-12-15). Used as Organization `sameAs` in JSON-LD. */
+  social: {
+    instagram: "https://www.instagram.com/ticket_cricket/",
+    facebook: "https://www.facebook.com/TicketCricketLLC",
+    linkedin: "https://www.linkedin.com/company/ticketcricket-llc/",
+    tiktok: "https://www.tiktok.com/@ticketcricket.llc",
   },
 
   sellerRating: "4.9",

@@ -12,16 +12,15 @@ type PageSeo = {
 };
 
 /**
- * The social card built by src/app/opengraph-image.tsx (keep alt/size in sync with that file).
- * Listed explicitly because a page that sets its own `openGraph` loses the image Next.js would
- * otherwise inherit from the root opengraph-image file.
+ * Social share card from the design team (public/brand/). Set on the root layout and on every
+ * pageMetadata() page, because a page that sets its own `openGraph` replaces the root one entirely.
  */
-const shareImage = {
-  url: "/opengraph-image",
+export const shareImage = {
+  url: siteConfig.shareImage,
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: "TicketCricket — Sell Your Tickets. Get Paid Fast.",
+  alt: "TicketCricket — Sell your tickets. Get paid fast.",
 };
 
 /**
@@ -48,7 +47,6 @@ export function pageMetadata({ title, absoluteTitle, description, path }: PageSe
     },
     twitter: {
       card: "summary_large_image",
-      site: siteConfig.twitterHandle,
       title: fullTitle,
       description,
       images: [shareImage],

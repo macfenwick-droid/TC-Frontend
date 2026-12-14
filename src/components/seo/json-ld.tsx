@@ -18,7 +18,7 @@ const websiteId = `${siteConfig.url}/#website`;
 const absolute = (path: string) => `${siteConfig.url}${path === "/" ? "" : path}`;
 
 export function organizationJsonLd() {
-  const { url, name, logo, description, contact, trustpilot } = siteConfig;
+  const { url, name, logo, description, contact, trustpilot, social } = siteConfig;
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -45,8 +45,8 @@ export function organizationJsonLd() {
         closes: "21:00",
       },
     },
-    // Add official social profiles here once they exist (brand SERP / entity signals).
-    sameAs: [trustpilot.url],
+    // Official profiles: tells Google these accounts and the site are the same company (brand search).
+    sameAs: [...Object.values(social), trustpilot.url],
   };
 }
 

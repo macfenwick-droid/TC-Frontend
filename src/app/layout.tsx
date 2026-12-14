@@ -5,6 +5,7 @@ import { RouteChangeTracker } from "@/components/analytics/route-change-tracker"
 import { TrackingHeadScripts, TrackingScripts } from "@/components/analytics/tracking-scripts";
 import { Providers } from "@/components/providers";
 import { siteConfig } from "@/config/site";
+import { shareImage } from "@/lib/seo";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -38,12 +39,13 @@ export const metadata: Metadata = {
     // No `url` here: pages without their own openGraph would claim to be the home page.
     // Public pages set og:url via pageMetadata() in src/lib/seo.ts.
     locale: "en_US",
+    images: [shareImage],
   },
   twitter: {
     card: "summary_large_image",
-    site: siteConfig.twitterHandle,
     title: siteConfig.name,
     description: siteConfig.description,
+    images: [shareImage],
   },
   robots: siteConfig.allowIndexing
     ? { index: true, follow: true }
