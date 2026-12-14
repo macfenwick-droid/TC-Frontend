@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd, breadcrumbJsonLd } from "@/components/seo/json-ld";
 import { Banknote, Check, DollarSign, FileText, Send } from "lucide-react";
 import { Container } from "@/components/brand/container";
 import { SectionHeading } from "@/components/brand/section-heading";
@@ -7,12 +9,12 @@ import { FinalCta } from "@/components/home/final-cta";
 import { cn } from "@/lib/utils";
 import { PageGlow } from "@/components/brand/glow";
 
-export const metadata: Metadata = {
-  title: "How It Works",
+export const metadata: Metadata = pageMetadata({
+  title: "How to Sell Your Tickets for Cash in 4 Steps",
   description:
-    "Selling your tickets has never been easier. Here's how we turn your unused tickets into cash in minutes.",
-  alternates: { canonical: "/how-it-works" },
-};
+    "Enter your ticket details, get an instant cash offer, transfer your tickets and get paid. Here's how TicketCricket turns unused tickets into cash in minutes.",
+  path: "/how-it-works",
+});
 
 // Copy from the current site's How It Works page.
 const steps: { icon: typeof FileText; title: string; body: string; detail: string; tint: Tint; label: string }[] = [
@@ -63,6 +65,7 @@ export default function HowItWorksPage() {
   return (
     <>
       <PageGlow long />
+      <JsonLd data={breadcrumbJsonLd("How It Works", "/how-it-works")} />
       {/* Hero + step timeline */}
       <section>
         <Container className="flex flex-col gap-14 pt-12 pb-20 sm:pt-16">

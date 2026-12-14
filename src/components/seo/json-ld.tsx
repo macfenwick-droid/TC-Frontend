@@ -11,11 +11,18 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
   );
 }
 
+/** Stable ids so other schema (Service, AboutPage, WebSite) can point at the one Organization. */
+const organizationId = `${siteConfig.url}/#organization`;
+const websiteId = `${siteConfig.url}/#website`;
+
+const absolute = (path: string) => `${siteConfig.url}${path === "/" ? "" : path}`;
+
 export function organizationJsonLd() {
   const { url, name, logo, description, contact, trustpilot } = siteConfig;
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": organizationId,
     name,
     url,
     logo: `${url}${logo}`,
@@ -23,6 +30,22 @@ export function organizationJsonLd() {
     email: contact.generalEmail,
     telephone: "+1-253-213-0319",
     address: { "@type": "PostalAddress", addressLocality: "Seattle", addressRegion: "WA", addressCountry: "US" },
+    // Live support hours, as on /contact and the FAQ (9am – 9pm PT, every day).
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      telephone: "+1-253-213-0319",
+      email: contact.generalEmail,
+      areaServed: "US",
+      availableLanguage: "English",
+      hoursAvailable: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        opens: "09:00",
+        closes: "21:00",
+      },
+    },
+    // Add official social profiles here once they exist (brand SERP / entity signals).
     sameAs: [trustpilot.url],
   };
 }
@@ -31,8 +54,51 @@ export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": websiteId,
     name: siteConfig.name,
     url: siteConfig.url,
+    publisher: { "@id": organizationId },
+  };
+}
+
+/** The ticket-buying service a page offers. */
+export function serviceJsonLd({ name, serviceType, description, path }: {
+  name: string;
+  serviceType: string;
+  description: string;
+  path: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    serviceType,
+    description,
+    url: absolute(path),
+    provider: { "@id": organizationId },
+    areaServed: { "@type": "Country", name: "United States" },
+  };
+}
+
+/** Home › page breadcrumb for an inner page. */
+export function breadcrumbJsonLd(name: string, path: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: absolute("/") },
+      { "@type": "ListItem", position: 2, name, item: absolute(path) },
+    ],
+  };
+}
+
+export function aboutPageJsonLd(path: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    url: absolute(path),
+    isPartOf: { "@id": websiteId },
+    about: { "@id": organizationId },
   };
 }
 

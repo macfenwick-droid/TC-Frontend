@@ -31,6 +31,9 @@ export const footerNav = {
     { href: "/sell", label: "Sell Tickets" },
     { href: "/how-it-works", label: "How It Works" },
     { href: "/faq", label: "FAQ" },
+    // Added for SEO Phase 1 (trust pages); not on the old site's footer.
+    { href: "/about", label: "About Us" },
+    { href: "/trust-and-safety", label: "Trust & Safety" },
   ],
   legal: [
     // Opens Termly in a new tab, like the current site.

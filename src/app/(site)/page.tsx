@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Glow } from "@/components/brand/glow";
 import { Benefits } from "@/components/home/benefits";
 import { Comparison } from "@/components/home/comparison";
@@ -7,14 +8,16 @@ import { Hero } from "@/components/home/hero";
 import { OldVsNew } from "@/components/home/old-vs-new";
 import { Stats } from "@/components/home/stats";
 import { ValueChart } from "@/components/home/value-chart";
-import { JsonLd, organizationJsonLd, websiteJsonLd } from "@/components/seo/json-ld";
+import { JsonLd, organizationJsonLd, serviceJsonLd, websiteJsonLd } from "@/components/seo/json-ld";
 import { siteConfig } from "@/config/site";
 
-export const metadata: Metadata = {
-  // Same title as the current site's home page.
-  title: { absolute: siteConfig.name },
-  alternates: { canonical: "/" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Sell Your Tickets for Cash – Instant Offers | TicketCricket",
+  absoluteTitle: true,
+  // Verbatim secondary-market disclosure (PLAN D3) — change only with the owner's OK.
+  description: siteConfig.description,
+  path: "/",
+});
 
 /** Home — same sections and order as the current site, in the new design. */
 export default function HomePage() {
@@ -22,6 +25,15 @@ export default function HomePage() {
     <>
       <JsonLd data={organizationJsonLd()} />
       <JsonLd data={websiteJsonLd()} />
+      <JsonLd
+        data={serviceJsonLd({
+          name: "Sell tickets for cash",
+          serviceType: "Ticket buyback",
+          description:
+            "TicketCricket buys event tickets directly from fans. Get an instant cash offer for NFL, NBA, MLB, NHL or concert tickets and get paid via PayPal or Venmo.",
+          path: "/",
+        })}
+      />
       {/* Light sections share one backdrop so the hero's colour glows flow down the page. */}
       <div className="relative isolate overflow-hidden">
         <Hero />

@@ -35,7 +35,8 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: siteConfig.name,
     description: siteConfig.description,
-    url: "/",
+    // No `url` here: pages without their own openGraph would claim to be the home page.
+    // Public pages set og:url via pageMetadata() in src/lib/seo.ts.
     locale: "en_US",
   },
   twitter: {

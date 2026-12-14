@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd, breadcrumbJsonLd } from "@/components/seo/json-ld";
 import { Clock, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/brand/container";
 import { Eyebrow } from "@/components/brand/eyebrow";
@@ -6,12 +8,12 @@ import { ContactForm } from "@/components/contact/contact-form";
 import { siteConfig } from "@/config/site";
 import { PageGlow } from "@/components/brand/glow";
 
-export const metadata: Metadata = {
-  title: "Contact",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact Us – Help Selling Your Tickets",
   description:
-    "Have a question or need help? We're here for you. Reach out and we'll respond as quickly as possible.",
-  alternates: { canonical: "/contact" },
-};
+    "Have a question about selling your tickets or a payout? Call, email or send us a message and we'll respond as quickly as possible.",
+  path: "/contact",
+});
 
 const { contact } = siteConfig;
 
@@ -22,6 +24,7 @@ export default function ContactPage() {
   return (
     <>
       <PageGlow />
+      <JsonLd data={breadcrumbJsonLd("Contact", "/contact")} />
       <section>
         <Container className="flex flex-col gap-4 pt-12 pb-10 sm:pt-16">
           <Eyebrow className="animate-rise">Contact</Eyebrow>

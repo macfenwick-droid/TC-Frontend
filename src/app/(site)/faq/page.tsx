@@ -1,23 +1,25 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/brand/container";
 import { Cta } from "@/components/brand/cta";
 import { SectionHeading } from "@/components/brand/section-heading";
 import { FaqBrowser } from "@/components/faq/faq-browser";
-import { JsonLd, faqPageJsonLd } from "@/components/seo/json-ld";
+import { JsonLd, breadcrumbJsonLd, faqPageJsonLd } from "@/components/seo/json-ld";
 import { faqs } from "@/content/faqs";
 import { PageGlow } from "@/components/brand/glow";
 
-export const metadata: Metadata = {
-  title: "Frequently Asked Questions",
+export const metadata: Metadata = pageMetadata({
+  title: "FAQ: Selling Tickets, Payments & Transfers",
   description:
-    "Find answers to common questions about selling tickets, payments, and how TicketCricket works.",
-  alternates: { canonical: "/faq" },
-};
+    "Answers to common questions about selling your tickets to TicketCricket: how offers work, how and when you get paid, and how to transfer your tickets.",
+  path: "/faq",
+});
 
 export default function FaqPage() {
   return (
     <>
       <PageGlow />
+      <JsonLd data={breadcrumbJsonLd("FAQ", "/faq")} />
       <JsonLd data={faqPageJsonLd(faqs)} />
 
       <section>

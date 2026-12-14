@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd, breadcrumbJsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/brand/container";
 import { NewsDashboard } from "@/components/news/news-dashboard";
 import { PageGlow } from "@/components/brand/glow";
@@ -6,17 +8,17 @@ import { PageGlow } from "@/components/brand/glow";
 const description =
   "Live ESPN results, injuries, headlines and a ticket-demand signal for NFL, college football, NBA and NHL teams.";
 
-export const metadata: Metadata = {
-  // Same tab title as the current site ("Team News | TicketCricket").
-  title: "Team News",
+export const metadata: Metadata = pageMetadata({
+  title: "Sports Team News & Ticket Demand",
   description,
-  alternates: { canonical: "/news" },
-};
+  path: "/news",
+});
 
 export default function NewsPage() {
   return (
     <>
       <PageGlow />
+      <JsonLd data={breadcrumbJsonLd("News", "/news")} />
       <section>
         <Container className="flex flex-col gap-4 pt-12 pb-10 sm:pt-16">
           <h1 className="animate-rise text-5xl leading-[1.02] font-extrabold sm:text-6xl lg:text-7xl">

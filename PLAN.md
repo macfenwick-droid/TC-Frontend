@@ -25,7 +25,7 @@ Status legend: `[ ]` todo · `[~]` in progress · `[x]` done
 
 | # | Topic | Decision |
 |---|---|---|
-| D1 | Trustpilot | Add new Trustpilot badge/link `https://www.trustpilot.com/review/ticketcricket.co` showing **4.5**. Only this new Trustpilot element says 4.5 — existing 4.9 ratings (stats "4.9★ Seller Rating", hero badge, "4.9/5" on sell forms) stay 4.9 as on the current site. |
+| D1 | Trustpilot | **Superseded 2026-12-07:** badge removed after a Trustpilot brand-guidelines notice (unofficial widget); only official TrustBoxes allowed. Original: Add new Trustpilot badge/link `https://www.trustpilot.com/review/ticketcricket.co` showing **4.5**. Only this new Trustpilot element says 4.5 — existing 4.9 ratings (stats "4.9★ Seller Rating", hero badge, "4.9/5" on sell forms) stay 4.9 as on the current site. |
 | D2 | Stats strip | Use the current site's numbers: 50K+ Tickets Purchased · 5 min Average Payout · 0% Seller Fees with PayPal · 4.9★ Seller Rating. No `[X]` placeholders. |
 | D3 | Meta description | Keep current wording verbatim ("TicketCricket is a secondary ticket marketplace. Prices are set by sellers and may be above or below face value."). Likely needed for Google Ads ticket-reseller disclosure. Change only with owner OK. |
 | D4 | Design-only content | Not on current site → **dropped**: word ticker, category chips, sample reviews, "Why trust us" page, "Reviews" page, Messenger chat widget, design FAQ text, "TicketCricket LLC / ® registered trademark" wording (current site uses ™ and "© TicketCricket. All rights reserved."). |

@@ -28,25 +28,40 @@ Found 2026-12-07: production (www.ticketcricket.co) is live on this Next.js app 
       tracking scripts present (GA4 DebugView / TikTok Pixel Helper).
 - [x] Code default canonical host → `https://www.ticketcricket.co` (`src/config/site.ts`).
 - [x] Old `/admin` URLs redirect to `admin.ticketcricket.co` (were 404).
-- [x] Old `/legal/privacy-policy` + `/legal/terms*` (known to Google, were 404) → Termly. *(uncommitted)*
-- [x] Removed `Host:` line from robots.txt (Googlebot ignores it; GSC warning). *(uncommitted)*
+- [x] Old `/legal/privacy-policy` + `/legal/terms*` (known to Google, were 404) → Termly.
+- [x] Removed `Host:` line from robots.txt (Googlebot ignores it; GSC warning).
 - [x] Old site URLs checked: `/`, `/sell`, `/sell-season-tickets`, `/how-it-works`, `/faq`,
       `/contact`, `/news` = 200; `/privacy`, `/terms` → Termly; `/offer/:token/*` → `/offer/:token`.
 - [x] 👤 Google Search Console: add a **Domain** property for `ticketcricket.co` (DNS TXT record —
       covers apex + www). Submit `https://www.ticketcricket.co/sitemap.xml`.
-- [~] 👤 URL Inspection → Request indexing: `/`, `/sell`, `/sell-season-tickets`, `/how-it-works`, `/faq`.
+- [x] 👤 URL Inspection → Request indexing: `/`, `/sell`, `/sell-season-tickets`, `/how-it-works`, `/faq`.
 - [x] 👤 Bing Webmaster Tools: import the site from Search Console, submit the sitemap.
-- [ ] Baseline audit: `/seo audit https://www.ticketcricket.co` (after the redeploy).
+- [x] Baseline audit 2026-12-07: **59/100** — report in `/home/linked/Documents/ticketcricket-seo/www.ticketcricket.co-audit/FULL-AUDIT-REPORT.md`.
 
 ## Phase 1 — Foundation (weeks 1–4)
 
-- [ ] Keyword-led titles + descriptions per page (home description stays verbatim — PLAN D3).
-- [ ] Descriptions for `/news` and any page missing one.
-- [ ] Schema: Organization/WebSite (check existing `json-ld.tsx`), Service, BreadcrumbList.
-- [ ] 1200×630 OG image (PLAN D7, owner to supply logo assets).
-- [ ] About page + "How we pay you / Is it safe" trust page.
-- [ ] Core Web Vitals check: `/seo technical`.
-- [ ] Sitemap `lastModified` dates.
+- [x] Keyword-led titles + descriptions per page (home description stays verbatim — PLAN D3). `src/lib/seo.ts`
+- [x] Per-page og:title / og:description / og:url / twitter tags (all pages were sharing the home page's).
+- [x] Descriptions for `/news` and any page missing one.
+- [x] Schema: Organization (+ `@id`, support hours) / WebSite on home, Service on `/`, `/sell`,
+      `/sell-season-tickets`, BreadcrumbList on all inner pages, AboutPage on `/about`. `src/components/seo/json-ld.tsx`
+- [x] Social share image on every page. Pages with their own `openGraph` were losing the root
+      `opengraph-image` — now set explicitly in `src/lib/seo.ts`.
+- [ ] 👤 Better logo (SVG or ≥512px PNG). The share card (`src/app/opengraph-image.tsx`) uses `public/logo.png`,
+      so it updates when the logo is replaced.
+- [x] `/about` + `/trust-and-safety` ("Is TicketCricket Legit? How You Get Paid & Stay Safe"), linked from the footer.
+      Built only from facts already on the site (FAQ, How It Works, Contact). 👤 Owner to review the copy.
+- [x] Sitemap: `lastModified` per page (bump the date when a page's content changes), new pages added.
+- [x] Removed the unofficial Trustpilot badge (Trustpilot brand-guidelines notice, 2026-12-07). Don't show
+      Trustpilot stars/score unless it's an official TrustBox.
+- [ ] Core Web Vitals — Google's keyless PageSpeed quota is still exhausted. 👤 Run
+      https://pagespeed.web.dev/ on the home page, or add a Google API key (`/seo google setup`).
+- [ ] 👤 Brand SERP: "TicketCricket" search shows Trustpilot, not the site.
+  - [ ] Google Business Profile (Seattle, WA, same phone / hours as the site).
+  - [ ] Official social profiles → add their URLs to Organization `sameAs` in `json-ld.tsx`.
+  - [ ] Ask happy sellers for Trustpilot reviews (Trustpilot invitations / Review Collector only).
+- [ ] After deploy: GSC → URL Inspection → Request indexing for `/about` and `/trust-and-safety`;
+      check Rich Results Test for `/` and `/faq`.
 
 ## Phase 2 — Landing pages (weeks 3–8)
 
