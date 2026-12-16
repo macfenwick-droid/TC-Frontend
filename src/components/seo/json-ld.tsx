@@ -18,7 +18,7 @@ const websiteId = `${siteConfig.url}/#website`;
 const absolute = (path: string) => `${siteConfig.url}${path === "/" ? "" : path}`;
 
 export function organizationJsonLd() {
-  const { url, name, logo, description, contact, trustpilot, social } = siteConfig;
+  const { url, name, logo, shareImage, description, contact, trustpilot, social } = siteConfig;
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -26,6 +26,7 @@ export function organizationJsonLd() {
     name,
     url,
     logo: `${url}${logo}`,
+    image: `${url}${shareImage}`,
     description,
     email: contact.generalEmail,
     telephone: "+1-253-213-0319",

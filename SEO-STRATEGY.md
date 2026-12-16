@@ -62,7 +62,8 @@ Found 2026-12-07: production (www.ticketcricket.co) is live on this Next.js app 
 - [ ] 👤 Brand SERP: "TicketCricket" search shows Trustpilot, not the site.
   - [ ] Google Business Profile (Seattle, WA, same phone / hours as the site).
   - [x] Official social profiles (Instagram, Facebook, LinkedIn, TikTok) added to Organization `sameAs` (`siteConfig.social`).
-  - [ ] Ask happy sellers for Trustpilot reviews (Trustpilot invitations / Review Collector only).
+  - [x] Trustpilot reviews: automated invitations (BCC on the backend "paid" email, 2026-12-17) + official
+        Review Collector TrustBox in the footer. Ongoing 👤: reply to reviews.
 - [x] After deploy: GSC → URL Inspection → Request indexing for `/about` and `/trust-and-safety` (done 2026-12-15);
       check Rich Results Test for `/` and `/faq`.
 
