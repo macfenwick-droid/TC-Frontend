@@ -4,6 +4,7 @@ import { MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/brand/container";
 import { Logo } from "@/components/brand/logo";
 import { SocialLinks } from "@/components/brand/social-links";
+import { TrustpilotReviewCollector } from "@/components/brand/trustpilot-review-collector";
 import { footerNav } from "@/config/nav";
 import { siteConfig } from "@/config/site";
 
@@ -34,6 +35,9 @@ export function Footer() {
               The fastest way to sell your tickets. Get instant offers and cash in minutes.
             </p>
             <SocialLinks className="mt-1" />
+            <div className="h-[52px] w-[182px] overflow-hidden">
+              <TrustpilotReviewCollector className="-ml-[21px] w-56" />
+            </div>
           </div>
 
           <div className="flex flex-wrap gap-x-16 gap-y-10">
