@@ -2,9 +2,10 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 
 // Private / per-user pages. They also carry `noindex` metadata on the page itself.
+// /auth itself stays crawlable so Google can see its `noindex`; "/auth/" covers the callback.
 const PRIVATE_PATHS = [
   "/api/",
-  "/auth",
+  "/auth/",
   "/reset-password",
   "/thank-you",
   "/offer/",
