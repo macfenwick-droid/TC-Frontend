@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { Glow } from "@/components/brand/glow";
 import { Benefits } from "@/components/home/benefits";
+import { CategoryCards } from "@/components/home/category-cards";
 import { Comparison } from "@/components/home/comparison";
 import { FinalCta } from "@/components/home/final-cta";
 import { Hero } from "@/components/home/hero";
@@ -19,7 +20,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
 });
 
-/** Home — same sections and order as the current site, in the new design. */
+/** Home — the current site's sections in the new design, plus the category cards. */
 export default function HomePage() {
   return (
     <>
@@ -37,6 +38,7 @@ export default function HomePage() {
       {/* Light sections share one backdrop so the hero's colour glows flow down the page. */}
       <div className="relative isolate overflow-hidden">
         <Hero />
+        <CategoryCards />
         <OldVsNew />
         <Benefits />
         <Stats />

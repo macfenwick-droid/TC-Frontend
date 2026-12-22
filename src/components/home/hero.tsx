@@ -44,8 +44,8 @@ export function Hero() {
             pocket.
           </p>
 
-          <div className="flex animate-rise flex-wrap gap-3 [animation-delay:0.3s]">
-            <Cta href="/sell" size="lg" withArrow>
+          <div className="flex w-full animate-rise flex-wrap gap-3 [animation-delay:0.3s]">
+            <Cta href="/sell" variant="brand" size="lg" withArrow className="w-full justify-between sm:w-80">
               Get My Offer
             </Cta>
             <Cta href="/how-it-works" variant="secondary" size="lg">

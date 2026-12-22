@@ -7,6 +7,7 @@ import { SocialLinks } from "@/components/brand/social-links";
 import { TrustpilotReviewCollector } from "@/components/brand/trustpilot-review-collector";
 import { footerNav } from "@/config/nav";
 import { siteConfig } from "@/config/site";
+import { categories } from "@/content/categories";
 
 // Reading the clock during prerender needs a cache boundary under Cache Components.
 async function CopyrightYear() {
@@ -18,9 +19,6 @@ async function CopyrightYear() {
 const columnTitle = "text-[0.8125rem] font-bold tracking-[0.14em] text-brand uppercase";
 // min-h-6: 24px tap targets (WCAG 2.5.8).
 const footerLink = "inline-flex min-h-6 items-center text-white/80 transition-colors hover:text-brand";
-
-// Same categories the current site lists in its footer.
-const CATEGORIES = ["NFL", "NBA", "MLB", "NHL", "Concerts"];
 
 /** Site footer. All copy is from the current site's footer. */
 export function Footer() {
@@ -91,12 +89,14 @@ export function Footer() {
               © <CopyrightYear /> TicketCricket. All rights reserved.
             </p>
             <ul className="flex flex-wrap gap-2" aria-label="Ticket categories">
-              {CATEGORIES.map((c) => (
-                <li
-                  key={c}
-                  className="rounded-full border border-ink-2 px-3 py-1 text-xs font-bold tracking-[0.06em] text-white/80"
-                >
-                  {c}
+              {categories.map((c) => (
+                <li key={c.slug}>
+                  <Link
+                    href={`/sell/${c.slug}`}
+                    className="inline-flex min-h-7 items-center rounded-full border border-ink-2 px-3 text-xs font-bold tracking-[0.06em] text-white/80 transition-colors hover:border-brand hover:text-brand"
+                  >
+                    {c.eyebrow}
+                  </Link>
                 </li>
               ))}
             </ul>

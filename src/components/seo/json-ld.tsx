@@ -81,15 +81,13 @@ export function serviceJsonLd({ name, serviceType, description, path }: {
   };
 }
 
-/** Home › page breadcrumb for an inner page. */
-export function breadcrumbJsonLd(name: string, path: string) {
+/** Home › [parent ›] page breadcrumb for an inner page. */
+export function breadcrumbJsonLd(name: string, path: string, parent?: { name: string; path: string }) {
+  const trail = [{ name: "Home", path: "/" }, ...(parent ? [parent] : []), { name, path }];
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: absolute("/") },
-      { "@type": "ListItem", position: 2, name, item: absolute(path) },
-    ],
+    itemListElement: trail.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: absolute(c.path) })),
   };
 }
 

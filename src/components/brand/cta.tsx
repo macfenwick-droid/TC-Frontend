@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 /**
  * The design's pill buttons:
  *  - primary: ink pill with a green arrow circle that turns on hover
+ *  - brand: green pill with an ink arrow circle, for a page's single main action
  *  - secondary: white pill with an ink outline
  *  - ghost: white pill with a light border (header secondary actions)
  *  - light: white pill for use on ink backgrounds
@@ -18,6 +19,7 @@ export const ctaVariants = cva(
       variant: {
         primary:
           "bg-ink text-white shadow-[0_12px_24px_-14px_rgba(22,19,31,0.6)] hover:text-white",
+        brand: "bg-brand text-ink shadow-[0_18px_36px_-14px_rgba(43,212,125,0.9)] hover:bg-[#25C672] hover:text-ink",
         secondary: "border-[1.5px] border-ink bg-white text-ink hover:bg-butter",
         ghost: "border border-line bg-white text-ink hover:bg-mint",
         light: "bg-white text-ink hover:bg-mint",
@@ -44,12 +46,13 @@ export const ctaVariants = cva(
 const arrowSize = { sm: "size-9", md: "size-10", lg: "size-11" } as const;
 
 /** Green circle with an arrow, rotates -45° on hover of the parent CTA. */
-export function ArrowCircle({ size = "md" }: { size?: keyof typeof arrowSize }) {
+export function ArrowCircle({ size = "md", dark = false }: { size?: keyof typeof arrowSize; dark?: boolean }) {
   return (
     <span
       aria-hidden="true"
       className={cn(
-        "grid place-items-center rounded-full bg-brand text-ink transition-transform duration-300 group-hover/cta:-rotate-45",
+        "grid place-items-center rounded-full transition-transform duration-300 group-hover/cta:-rotate-45",
+        dark ? "bg-ink text-white" : "bg-brand text-ink",
         arrowSize[size]
       )}
     >
@@ -74,7 +77,7 @@ export function Cta(props: CtaLinkProps | CtaButtonProps) {
   const inner = (
     <>
       {children}
-      {withArrow && <ArrowCircle size={size ?? "md"} />}
+      {withArrow && <ArrowCircle size={size ?? "md"} dark={variant === "brand"} />}
     </>
   );
 
