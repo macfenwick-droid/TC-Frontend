@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { categories } from "@/content/categories";
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd, breadcrumbJsonLd } from "@/components/seo/json-ld";
 import { Banknote, Check, DollarSign, FileText, Send } from "lucide-react";
@@ -49,6 +51,25 @@ const steps: { icon: typeof FileText; title: string; body: string; detail: strin
     detail: "Typically paid within 5 minutes of transfer",
     tint: "peach",
     label: "text-[#9A3412]",
+  },
+];
+
+const checklist = [
+  {
+    title: "Your seat details",
+    body: "The event, date, section, row and number of tickets, as shown on your order.",
+  },
+  {
+    title: "Access to the account",
+    body: "Only the account that holds the tickets can transfer them. If a friend bought them, ask them to send the tickets to you first.",
+  },
+  {
+    title: "A ticket that can be transferred",
+    body: "Look for the Transfer button. If it's missing, ask us on live chat before you accept an offer. If the tickets are listed for resale somewhere, take the listing down.",
+  },
+  {
+    title: "A PayPal or Venmo account",
+    body: "PayPal has no seller fees. Venmo has a 3% surcharge. You don't need to put a credit card on file.",
   },
 ];
 
@@ -126,6 +147,37 @@ export default function HowItWorksPage() {
               </div>
             </div>
           ))}
+        </Container>
+      </section>
+
+      <section>
+        <Container className="flex flex-col gap-8">
+          <div className="flex max-w-3xl flex-col gap-4">
+            <h2 className="text-4xl leading-[1.05] font-extrabold sm:text-5xl">What to Have Ready</h2>
+            <p className="text-lg leading-relaxed text-muted-foreground">
+              Four things that make selling your tickets quicker. Our team is on live chat from 9 AM to 9 PM Pacific
+              Time, every day, if something isn&apos;t clear.
+            </p>
+          </div>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {checklist.map((c, i) => (
+              <li key={c.title} className={cn("flex flex-col gap-2 rounded-[1.75rem] p-6 sm:p-7", tintClasses[steps[i].tint])}>
+                <h3 className="text-xl font-extrabold">{c.title}</h3>
+                <p className="leading-relaxed text-ink-2">{c.body}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="text-lg leading-relaxed text-muted-foreground">
+            Selling for a certain sport or show? See our guides for{" "}
+            {categories.map((c, i) => (
+              <span key={c.slug}>
+                <Link href={`/sell/${c.slug}`} className="font-semibold text-link underline-offset-4 hover:underline">
+                  {c.noun} tickets
+                </Link>
+                {i < categories.length - 2 ? ", " : i === categories.length - 2 ? " and " : "."}
+              </span>
+            ))}
+          </p>
         </Container>
       </section>
 

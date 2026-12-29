@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { categories } from "@/content/categories";
+import { teams } from "@/content/teams";
 
 type Route = {
   path: string;
@@ -20,6 +21,7 @@ const routes: Route[] = [
   { path: "/sell", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-10" },
   // Category pages: the event list changes daily, so no fixed lastModified.
   ...categories.map((c): Route => ({ path: `/sell/${c.slug}`, priority: 0.8, changeFrequency: "daily" })),
+  ...teams.map((t): Route => ({ path: `/sell/${t.slug}`, priority: 0.7, changeFrequency: "daily" })),
   { path: "/sell-season-tickets", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-10" },
   { path: "/how-it-works", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-10" },
   { path: "/trust-and-safety", priority: 0.7, changeFrequency: "monthly", lastModified: "2026-12-10" },

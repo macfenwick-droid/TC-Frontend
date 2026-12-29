@@ -22,6 +22,7 @@ const path = "/trust-and-safety";
 
 export const metadata: Metadata = pageMetadata({
   title: "Is TicketCricket Legit? How You Get Paid & Stay Safe",
+  absoluteTitle: true,
   description:
     "How selling tickets to TicketCricket works: who we are, when and how you get paid (PayPal or Venmo), how transfers work, and what to know before you sell.",
   path,

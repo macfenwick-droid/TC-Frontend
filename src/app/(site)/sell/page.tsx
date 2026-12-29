@@ -8,7 +8,7 @@ import { PageGlow } from "@/components/brand/glow";
 const description = "Fill in your ticket details and we'll send you a cash offer within minutes.";
 
 const seoDescription =
-  "Sell your NFL, NBA, MLB, NHL or concert tickets for cash. Enter your ticket details and get an instant offer within minutes. No listing fees, no waiting for buyers.";
+  "Sell your NFL, NBA, MLB, NHL or concert tickets for cash. Enter your ticket details and get an offer within minutes. No listing fees, no waiting.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Sell Tickets for Cash – Get an Instant Offer",

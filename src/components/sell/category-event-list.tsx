@@ -11,25 +11,39 @@ import { fieldClass } from "./form-bits";
 
 const PAGE = 12;
 
-/** Upcoming events for a category page. Picking one opens /sell with the event already filled in. */
+type Side = "all" | "home" | "away";
+const sides: { key: Side; label: string }[] = [
+  { key: "all", label: "All games" },
+  { key: "home", label: "Home" },
+  { key: "away", label: "Away" },
+];
+
+/** Upcoming events for a category or team page. Picking one opens /sell with the event already filled in. */
 export function CategoryEventList({
   events,
   listHeading,
   eventNoun,
+  team,
 }: {
   events: CategoryEvent[];
   listHeading: string;
   eventNoun: string;
+  /** Team pages: full team name, turns on the Home / Away filter */
+  team?: string;
 }) {
   const router = useRouter();
   const [filter, setFilter] = useState("");
+  const [side, setSide] = useState<Side>("all");
   const [visible, setVisible] = useState(PAGE);
 
   const shown = useMemo(() => {
     const q = filter.trim().toLowerCase();
-    if (!q) return events;
-    return events.filter((e) => [e.name, e.venue, e.city].some((v) => v?.toLowerCase().includes(q)));
-  }, [events, filter]);
+    return events.filter(
+      (e) =>
+        (side === "all" || (side === "home" ? e.home_team : e.away_team) === team) &&
+        (!q || [e.name, e.venue, e.city].some((v) => v?.toLowerCase().includes(q)))
+    );
+  }, [events, filter, side, team]);
 
   const pick = (ev: CategoryEvent) => {
     stashSellEvent({
@@ -55,13 +69,43 @@ export function CategoryEventList({
             setFilter(e.target.value);
             setVisible(PAGE);
           }}
-          placeholder={eventNoun === "concerts" ? "Filter by artist, venue or city…" : "Filter by team, venue or city…"}
+          placeholder={
+            team
+              ? "Filter by opponent, venue or city…"
+              : eventNoun === "concerts"
+                ? "Filter by artist, venue or city…"
+                : "Filter by team, venue or city…"
+          }
           className={cn(fieldClass, "bg-white pl-10")}
         />
       </label>
 
+      {team && (
+        <div role="group" aria-label="Home or away" className="flex flex-wrap gap-2">
+          {sides.map((s) => (
+            <button
+              key={s.key}
+              type="button"
+              aria-pressed={side === s.key}
+              onClick={() => {
+                setSide(s.key);
+                setVisible(PAGE);
+              }}
+              className={cn(
+                "min-h-11 rounded-full border-[1.5px] px-5 text-sm font-bold transition-colors",
+                side === s.key ? "border-ink bg-ink text-white" : "border-line bg-white hover:border-ink"
+              )}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+      )}
+
       {shown.length === 0 ? (
-        <p className="py-8 text-center text-muted-foreground">No upcoming {eventNoun} match &ldquo;{filter}&rdquo;.</p>
+        <p className="py-8 text-center text-muted-foreground">
+          {filter.trim() ? <>No upcoming {eventNoun} match &ldquo;{filter}&rdquo;.</> : <>No {side} {eventNoun} in the next 30 days.</>}
+        </p>
       ) : (
         <ul className="flex flex-col gap-2.5">
           {shown.slice(0, visible).map((ev) => {

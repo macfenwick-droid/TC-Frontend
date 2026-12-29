@@ -29,3 +29,24 @@ export async function getCategoryEvents(apiKey: string): Promise<CategoryEvents 
     return null;
   }
 }
+
+export type TeamEvents = CategoryEvents & { team: string };
+
+/** One team's games in the next 30 days (backend: GET /api/events/by-team/{league}/{team}). */
+export async function getTeamEvents(league: string, teamSlug: string): Promise<TeamEvents | null> {
+  "use cache";
+  try {
+    const res = await fetch(`${apiProxyTarget()}/api/events/by-team/${league}/${teamSlug}`);
+    if (!res.ok) throw new Error(`by-team ${league}/${teamSlug}: ${res.status}`);
+    const data = await res.json();
+    cacheLife("hours");
+    return {
+      team: String(data.team ?? ""),
+      phase: String(data.phase ?? "regular"),
+      events: Array.isArray(data.events) ? data.events : [],
+    };
+  } catch {
+    cacheLife("minutes");
+    return null;
+  }
+}

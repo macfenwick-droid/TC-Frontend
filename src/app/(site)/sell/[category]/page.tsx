@@ -1,37 +1,51 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight, Search } from "lucide-react";
+import { ArrowRight, ChevronRight, Search } from "lucide-react";
 import { Container } from "@/components/brand/container";
 import { Eyebrow } from "@/components/brand/eyebrow";
 import { PageGlow } from "@/components/brand/glow";
 import { JsonLd, breadcrumbJsonLd, faqPageJsonLd, serviceJsonLd } from "@/components/seo/json-ld";
 import { CategoryEventList } from "@/components/sell/category-event-list";
 import { CategoryGuide } from "@/components/sell/category-guide";
+import { TeamBigGames } from "@/components/sell/team-big-games";
 import { trustPoints } from "@/components/sell/sell-layout";
 import { categories, categoryBySlug, type Category } from "@/content/categories";
-import { getCategoryEvents } from "@/lib/category-events";
+import { teamBySlug, teams, teamsByParent, type Team } from "@/content/teams";
+import { getCategoryEvents, getTeamEvents } from "@/lib/category-events";
 import { pageMetadata } from "@/lib/seo";
 
+const landingBySlug = (slug: string): Category | Team | undefined => categoryBySlug(slug) ?? teamBySlug(slug);
+
 export function generateStaticParams() {
-  return categories.map((c) => ({ category: c.slug }));
+  return [...categories, ...teams].map((c) => ({ category: c.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/sell/[category]">): Promise<Metadata> {
-  const cat = categoryBySlug((await params).category);
+  const cat = landingBySlug((await params).category);
   if (!cat) return {};
   return pageMetadata({ title: cat.title, description: cat.metaDescription, path: `/sell/${cat.slug}` });
 }
 
 export default async function CategoryPage({ params }: PageProps<"/sell/[category]">) {
-  const cat = categoryBySlug((await params).category);
+  const cat = landingBySlug((await params).category);
   if (!cat) notFound();
   const path = `/sell/${cat.slug}`;
+  const team = "teamSlug" in cat ? cat : undefined;
+  const parent = team && categoryBySlug(team.parent);
+  const parents = [
+    { name: "Sell Tickets", path: "/sell" },
+    ...(parent ? [{ name: `${parent.label} Tickets`, path: `/sell/${parent.slug}` }] : []),
+  ];
+  const related = teamsByParent(parent?.slug ?? cat.slug).filter((t) => t.slug !== cat.slug);
+  const others: (Category | Team)[] = team
+    ? [...teams.filter((t) => t.teamSlug === team.sameVenue), ...related, ...(parent ? [parent] : [])]
+    : categories.filter((c) => c.slug !== cat.slug);
 
   return (
     <>
       <PageGlow />
-      <JsonLd data={breadcrumbJsonLd(`${cat.label} Tickets`, path, { name: "Sell Tickets", path: "/sell" })} />
+      <JsonLd data={breadcrumbJsonLd(`${cat.label} Tickets`, path, ...parents)} />
       <JsonLd
         data={serviceJsonLd({
           name: `Sell ${cat.label} tickets for cash`,
@@ -51,12 +65,14 @@ export default async function CategoryPage({ params }: PageProps<"/sell/[categor
               </Link>
               <ChevronRight className="size-3.5" aria-hidden="true" />
             </li>
-            <li className="flex items-center gap-1.5">
-              <Link href="/sell" className="hover:text-ink">
-                Sell Tickets
-              </Link>
-              <ChevronRight className="size-3.5" aria-hidden="true" />
-            </li>
+            {parents.map((p) => (
+              <li key={p.path} className="flex items-center gap-1.5">
+                <Link href={p.path} className="hover:text-ink">
+                  {p.name}
+                </Link>
+                <ChevronRight className="size-3.5" aria-hidden="true" />
+              </li>
+            ))}
             <li aria-current="page" className="font-semibold text-ink">
               {cat.label} Tickets
             </li>
@@ -108,21 +124,55 @@ export default async function CategoryPage({ params }: PageProps<"/sell/[categor
       </Container>
 
       <Container className="pt-6 pb-20 sm:pb-24">
-        <CategoryGuide cat={cat} />
+        <CategoryGuide cat={cat}>{team && <TeamBigGames team={team} />}</CategoryGuide>
+        {!team && related.length > 0 && (
+          <MoreTickets id="teams" heading={`Sell ${cat.label} tickets by team`} links={related} />
+        )}
+        <MoreTickets id="more-tickets" heading="Sell other tickets" links={others} />
       </Container>
     </>
   );
 }
 
-async function Events({ cat }: { cat: Category }) {
-  const data = await getCategoryEvents(cat.apiKey);
+function MoreTickets({ id, heading, links }: { id: string; heading: string; links: (Category | Team)[] }) {
+  return (
+    <nav aria-labelledby={id} className="flex flex-col gap-4 pt-16">
+      <h2 id={id} className="text-2xl font-extrabold">
+        {heading}
+      </h2>
+      <ul className="flex flex-wrap gap-2.5">
+        {links.map((l) => (
+          <li key={l.slug}>
+            <Link
+              href={`/sell/${l.slug}`}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-5 text-sm font-bold text-ink transition-colors hover:border-ink hover:bg-mint"
+            >
+              {"teamSlug" in l ? `${l.fullName} tickets` : `${l.label} tickets`}
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+async function Events({ cat }: { cat: Category | Team }) {
+  const data = "teamSlug" in cat ? await getTeamEvents(cat.league, cat.teamSlug) : await getCategoryEvents(cat.apiKey);
 
   if (data && data.events.length > 0) {
-    return <CategoryEventList events={data.events} listHeading={cat.listHeading} eventNoun={cat.eventNoun} />;
+    return (
+      <CategoryEventList
+        events={data.events}
+        listHeading={cat.listHeading}
+        eventNoun={cat.eventNoun}
+        team={"teamSlug" in cat ? cat.fullName : undefined}
+      />
+    );
   }
 
   const message =
-    data?.phase === "offseason"
+    data?.phase === "offseason" || (data && "teamSlug" in cat)
       ? cat.offseason
       : `We couldn't load the ${cat.eventNoun} list right now. Search for your event below instead.`;
   return <p className="rounded-2xl border border-line bg-cream px-5 py-4 text-muted-foreground">{message}</p>;

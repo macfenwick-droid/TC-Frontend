@@ -1,4 +1,5 @@
 import { BadgeDollarSign, Check, Lightbulb, Plus, Search, Send, ShieldCheck, Wallet, X } from "lucide-react";
+import type { ReactNode } from "react";
 import { Cta } from "@/components/brand/cta";
 import { Eyebrow } from "@/components/brand/eyebrow";
 import type { Category } from "@/content/categories";
@@ -11,7 +12,7 @@ const stepStyles = [
 ];
 
 /** SEO guide under a category page's event list: intro, steps, comparison, timing tip, FAQs. */
-export function CategoryGuide({ cat }: { cat: Category }) {
+export function CategoryGuide({ cat, children }: { cat: Omit<Category, "apiKey">; children?: ReactNode }) {
   const { guide, steps, compare, timing, faqs } = cat;
 
   return (
@@ -101,6 +102,8 @@ export function CategoryGuide({ cat }: { cat: Category }) {
           <Callout icon={Lightbulb} tone="bg-butter" iconTone="bg-yellow" title={timing.tip.title} text={timing.tip.text} large />
         </div>
       </section>
+
+      {children}
 
       <section className="flex flex-col gap-8">
         <div className="flex flex-col gap-4">
