@@ -64,7 +64,7 @@ const steps: { title: string; body: string }[] = [
   },
   {
     title: "We send you an offer",
-    body: "Our offers are based on real-time market data. Each offer may be valid for 24 hours — the countdown in the email shows how long is left. Prices move, so a resubmitted request may get a different offer.",
+    body: "Our offers are based on real-time market data. Offers are usually valid for 24 hours. Check your offer email for the exact time. Prices move, so a resubmitted request may get a different offer.",
   },
   {
     title: "You transfer the tickets",

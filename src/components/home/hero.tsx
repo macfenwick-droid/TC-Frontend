@@ -4,12 +4,12 @@ import { Cta } from "@/components/brand/cta";
 
 // Copy from the current site's Hero (business content — keep verbatim).
 const trustStrip = [
-  { icon: Clock, label: "Paid in 5 min" },
+  { icon: Clock, label: "Paid in minutes" },
   { icon: Percent, label: "0% seller fees for PayPal payments" },
   { icon: DollarSign, label: "$2M+ paid out" },
 ];
 
-const offerChecks = ["Zero seller fees with PayPal", "PayPal or Venmo", "Sent within 5 minutes"];
+const offerChecks = ["Zero seller fees with PayPal", "PayPal or Venmo", "Paid in minutes after transfer"];
 
 /** Home hero — design layout (copy left, floating offer card right), current site's copy. */
 export function Hero() {

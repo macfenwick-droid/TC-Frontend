@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const nextSteps = [
   "Our team reviews your ticket details and verifies availability",
   "You'll receive an offer via email and/or phone within hours",
-  "Accept the offer and get paid instantly via your preferred method",
+  "Accept the offer, transfer your tickets and get paid in minutes via your preferred method",
 ];
 
 const stepBg = ["bg-brand", "bg-yellow", "bg-[#7CC0F5]"];

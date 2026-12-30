@@ -76,15 +76,17 @@ Found 2026-12-07: production (www.ticketcricket.co) is live on this Next.js app 
       (`src/content/categories.ts`), linked from homepage cards and the footer, in the sitemap.
 - [x] `/faqs` (old URL, 404) → `/faq`; `/auth` crawlable so Google sees its `noindex` (2026-12-22).
 - [ ] Per-team pages (`src/content/teams/`), NBA/NHL first. Season-ticket pages stay as they are for now.
-  - [x] First 10 built (2026-12-28). NBA: Knicks, 76ers, Lakers, Warriors, Celtics. NHL: Golden Knights, Rangers,
+  - [x] First 10 live and all indexed by Google (2026-12-30), linked from the footer on every page. NBA: Knicks, 76ers, Lakers, Warriors, Celtics. NHL: Golden Knights, Rangers,
         Blackhawks, Bruins, Red Wings. Chosen by resale-demand reports, not search volume (no keyword tool connected).
   - [ ] Watch Search Console 3–4 weeks before adding the next 10–15. NFL teams before September (needs a backend team API).
   - [ ] Every August: refresh `bigGames` dates and season-specific copy.
 - [x] Content pass (2026-12-28): the five category pages rewritten with sport-specific copy (they shared 50–63% of
       their text), linked to each other; Knicks/Rangers and Celtics/Bruins linked (same arena); `/news` explains the
       demand signal; `/how-it-works` has a checklist; long descriptions on `/sell`, NFL and concerts shortened.
-  - [ ] MLB lockout (started Dec 2026): update the lockout FAQ in `src/content/categories.ts` when it ends.
-  - [ ] Every summer: update the NHL "2026-27" line in `src/content/categories.ts`.
+- [x] Marketing team's page docs merged into the five category pages (2026-12-31): "best place to sell" table,
+      last-minute section, concert transfer check, hockey / baseball wording, no dated copy. Site-wide: offers are
+      "usually" valid 24 hours, "Paid in Minutes" counts from the ticket transfer. Left out: season ticket sections.
+  - [ ] 👤 Legal check: Ontario games (resale cap) and Washington, DC concerts (10% cap from 2027-01-01).
   - [ ] Owner decision: home meta description (still the legal disclosure, says nothing about selling).
 
 ## Phase 3 — Content (weeks 6–16)

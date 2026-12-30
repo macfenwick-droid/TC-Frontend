@@ -3,8 +3,9 @@ import type { Category, CategoryFaq } from "@/content/categories";
 export type BigGame = { date: string; opponent: string; note: string };
 
 /** Team landing pages (/sell/{slug}), next to the category pages. */
-export type Team = Omit<Category, "apiKey"> & {
+export type Team = Omit<Category, "apiKey" | "compare" | "transfer" | "lastMinute"> & {
   league: "nba" | "nhl";
+  compare: { heading: string; resale: string[]; us: string[]; note: { title: string; text: string } };
   /** Backend key: /api/events/by-team/{league}/{teamSlug} */
   teamSlug: string;
   fullName: string;

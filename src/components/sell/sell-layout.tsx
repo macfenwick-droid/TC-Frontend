@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 export const trustPoints = [
   { icon: Zap, title: "Instant Offers", desc: "Get a cash offer in minutes", bg: "bg-brand" },
   { icon: Shield, title: "Zero seller fees — for PayPal payments", desc: "Venmo payouts have a 3% surcharge", bg: "bg-yellow" },
-  { icon: Clock, title: "Paid in 5 Minutes", desc: "Fast payout after you accept", bg: "bg-[#7CC0F5]" },
+  { icon: Clock, title: "Paid in Minutes", desc: "Once we receive your tickets", bg: "bg-[#7CC0F5]" },
   { icon: Wallet, title: "Choose Your Payout", desc: "PayPal or Venmo (3% surcharge applies)", bg: "bg-[#FF8A6B]" },
 ];
 

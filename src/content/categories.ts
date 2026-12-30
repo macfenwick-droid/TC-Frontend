@@ -1,11 +1,13 @@
-import { getPaidStep, payoutFaq, payoutPoints, postponedFaq, privacyNote } from "@/content/teams/shared";
+import { getPaidStep, payoutFaq, postponedFaq, privacyNote } from "@/content/teams/shared";
 
 /**
  * Category landing pages (/sell/[slug]). SEO copy uses only facts already on the site
- * (FAQ, How It Works, sell sidebar): offers valid 24 hours, PayPal (no fee) or Venmo (3%),
+ * (FAQ, How It Works, sell sidebar): offers usually valid 24 hours, PayPal (no fee) or Venmo (3%),
  * live help 9 AM – 9 PM PT, accepted ticket sites from the sell form.
  */
 export type CategoryFaq = { question: string; answer: string };
+
+export type CompareRow = { label: string; us: string; resale: string };
 
 export type Category = {
   /** URL segment: /sell/{slug} */
@@ -34,9 +36,28 @@ export type Category = {
   /** SEO guide below the event list. */
   guide: { heading: string; lead: string; body: string };
   steps: { heading: string; items: { title: string; text: string }[] };
-  compare: { heading: string; resale: string[]; us: string[]; note: { title: string; text: string } };
+  compare: { heading: string; answer: string; rows: CompareRow[]; note: { title: string; text: string } };
   timing: { heading: string; paragraphs: string[]; tip: { title: string; text: string } };
+  transfer?: { heading: string; intro: string; cases: { title: string; text: string }[] };
+  lastMinute: { heading: string; answer: string; text: string };
   faqs: CategoryFaq[];
+};
+
+const paidRow = (resale: string): CompareRow => ({
+  label: "You get paid",
+  us: "Usually minutes after you transfer",
+  resale,
+});
+
+const feesRow: CompareRow = {
+  label: "Fees",
+  us: "None with PayPal, 3% with Venmo",
+  resale: "Many sites take a cut",
+};
+
+const sellerNote = {
+  title: "Who are you selling to?",
+  text: `TicketCricket is an independent ticket reseller based in Seattle, Washington. ${privacyNote.text}`,
 };
 
 export const categories: Category[] = [
@@ -71,7 +92,7 @@ export const categories: Category[] = [
         },
         {
           title: "Get your offer",
-          text: "Enter your section, row and number of tickets. We price that exact game with real-time market data, and you have 24 hours to decide.",
+          text: "Enter your section, row and number of tickets. We price that exact game with real-time market data. Offers are usually valid for 24 hours, and your offer email shows the exact time.",
         },
         {
           title: "Transfer the tickets",
@@ -81,15 +102,17 @@ export const categories: Category[] = [
       ],
     },
     compare: {
-      heading: "Why sell NFL tickets to us instead of listing them?",
-      resale: [
-        "Set a price and watch it all week",
-        "Cut it again as Sunday gets closer",
-        "Hope the weather and the standings stay on your side",
-        "Risk an empty seat you already paid for",
+      heading: "Where is the best place to sell NFL tickets?",
+      answer:
+        "Want a quick sale at a price you know first? Sell to TicketCricket. Have time to wait and want to try for more money? List on a resale site.",
+      rows: [
+        { label: "Who buys", us: "We do", resale: "Another fan, if one wants them" },
+        { label: "Price", us: "We send you one cash offer", resale: "You set it, then often lower it" },
+        paidRow("Often after the game"),
+        feesRow,
+        { label: "If nobody buys", us: "No problem, we already bought them", resale: "You're stuck with the tickets" },
       ],
-      us: ["One cash offer for your exact seats", "No listing and no waiting for a buyer", ...payoutPoints],
-      note: privacyNote,
+      note: sellerNote,
     },
     timing: {
       heading: "When is the best time to sell NFL tickets?",
@@ -101,6 +124,11 @@ export const categories: Category[] = [
         title: "Our advice",
         text: "Early Sunday games start at 1 PM Eastern, which is 10 AM Pacific. Our live team starts at 9 AM Pacific, so for a Sunday game, try to finish your sale by Saturday.",
       },
+    },
+    lastMinute: {
+      heading: "Can I sell my NFL tickets at the last minute?",
+      answer: "Yes, as long as there's time to get your offer, accept it and transfer the tickets before kickoff.",
+      text: "Sunday, Monday and Thursday night games give you the most room, because our team is online all afternoon. Early Sunday games are the tightest. Before you start, check that the transfer option works in your ticket app, and have your section, row and number of tickets ready.",
     },
     faqs: [
       {
@@ -162,7 +190,7 @@ export const categories: Category[] = [
         },
         {
           title: "See your offer",
-          text: "Tell us the section, the row and how many seats you have. The offer follows current prices for that game and is good for 24 hours.",
+          text: "Tell us the section, the row and how many seats you have. The offer follows current prices for that game and is usually good for 24 hours. Check your offer email for the exact time.",
         },
         {
           title: "Send the tickets",
@@ -172,15 +200,17 @@ export const categories: Category[] = [
       ],
     },
     compare: {
-      heading: "What you skip when you sell to us",
-      resale: [
-        "Compete with other sellers for the same weeknight game",
-        "Follow the injury news and keep changing your price",
-        "Wait until tip-off to find out if anyone bought",
-        "End up with nothing if nobody did",
+      heading: "Where is the best place to sell NBA tickets?",
+      answer:
+        "If you want to be done today, sell to TicketCricket. If you can wait and want to try for a higher price, list on a resale site.",
+      rows: [
+        { label: "Who buys", us: "TicketCricket", resale: "Another fan, if you find one" },
+        { label: "Price", us: "We make the offer, you say yes or no", resale: "You set it and keep checking it" },
+        paidRow("Often after the game"),
+        feesRow,
+        { label: "If nobody buys", us: "We already bought them", resale: "You get nothing" },
       ],
-      us: ["A firm offer before you give up your seats", "One buyer from start to finish", ...payoutPoints],
-      note: privacyNote,
+      note: sellerNote,
     },
     timing: {
       heading: "What are my NBA tickets worth?",
@@ -193,6 +223,11 @@ export const categories: Category[] = [
         text: "If you already know you can't go, ask for an offer before game day. Once a star is ruled out, a new offer is likely to be lower.",
       },
     },
+    lastMinute: {
+      heading: "Can I sell my NBA tickets at the last minute?",
+      answer: "Yes, if we can finish the sale before tip-off. You need enough time to get the offer, accept it and transfer the tickets.",
+      text: "Most NBA games are in the evening, so there's usually a full afternoon to work with. Weekend and holiday games on the East Coast are the exception. A noon or 1 PM tip-off leaves almost no time after our live chat opens, so submit those tickets the day before.",
+    },
     faqs: [
       {
         question: "Where do I transfer my NBA tickets from?",
@@ -202,7 +237,7 @@ export const categories: Category[] = [
       {
         question: "Does a player's injury change my offer?",
         answer:
-          "It can change the price of a new offer, because our offers follow the live market. An offer you've already received is valid for 24 hours.",
+          "It can change the price of a new offer, because our offers follow the live market. An offer you've already received is usually valid for 24 hours, and your offer email shows the exact time.",
       },
       {
         question: "Can I sell NBA playoff tickets?",
@@ -227,7 +262,7 @@ export const categories: Category[] = [
     listHeading: "Upcoming NHL games",
     searchPlaceholder: "Search by team, e.g. Kraken Oilers…",
     eventNoun: "games",
-    title: "Sell NHL Tickets for Cash – Instant Offers",
+    title: "Sell NHL Hockey Tickets for Cash Online",
     metaDescription:
       "Sell your NHL hockey tickets to TicketCricket. Pick a game, get an instant cash offer and get paid via PayPal or Venmo. No waiting for a buyer.",
     heading: ["Sell Your NHL Tickets", "for Cash"],
@@ -237,11 +272,11 @@ export const categories: Category[] = [
       "The NHL season is over for now, so there are no upcoming games to list. New games appear here once the schedule is out. You can still search for an event below.",
     guide: {
       heading: "Sell hockey tickets without the wait",
-      lead: "In 2026-27 the NHL went from 82 games to 84, which gives every team 42 home dates.",
-      body: "That's more hockey, and more nights that clash with everything else. If you can't use your seats, sell them to TicketCricket without setting up a listing. Pick the game, give us your section and row, and we'll reply with a cash offer. When you accept, you transfer the tickets online and we pay you via PayPal or Venmo.",
+      lead: "An NHL team plays 42 regular-season games at home, and few hockey fans make it to all of them.",
+      body: "Sooner or later, one of those nights clashes with everything else. If you can't use your seats, sell them to TicketCricket without setting up a listing. Pick the game, give us your section and row, and we'll reply with a cash offer. When you accept, you transfer the tickets online and we pay you via PayPal or Venmo.",
     },
     steps: {
-      heading: "How to sell NHL tickets to us",
+      heading: "How to sell hockey tickets to us",
       items: [
         {
           title: "Find the game",
@@ -249,7 +284,7 @@ export const categories: Category[] = [
         },
         {
           title: "Check your offer",
-          text: "Share your section, row and how many tickets you have. We look at the live market for that game, and the offer is valid for 24 hours.",
+          text: "Share your section, row and how many tickets you have. We look at the live market for that game, and the offer is usually valid for 24 hours. Your offer email shows the exact time.",
         },
         {
           title: "Transfer before puck drop",
@@ -259,18 +294,20 @@ export const categories: Category[] = [
       ],
     },
     compare: {
-      heading: "A hockey night you can't use: list it or sell it?",
-      resale: [
-        "Work out what a Tuesday night game is worth",
-        "Share the market with every other seller in your section",
-        "Keep lowering the price until puck drop",
-        "Get nothing if it doesn't sell",
+      heading: "Where is the best place to sell hockey tickets?",
+      answer:
+        "For a quick and easy sale, choose TicketCricket. To try for a higher price, list on a resale site and wait for a buyer.",
+      rows: [
+        { label: "Who buys", us: "We buy them ourselves", resale: "Another hockey fan, if one wants them" },
+        { label: "Price", us: "You get one cash offer", resale: "You pick a price and hope it sells" },
+        paidRow("Often after the game"),
+        feesRow,
+        { label: "If nobody buys", us: "That's our risk, not yours", resale: "Your seats go to waste" },
       ],
-      us: ["We price your seats for you", "You know the amount before you transfer", ...payoutPoints],
-      note: privacyNote,
+      note: sellerNote,
     },
     timing: {
-      heading: "Which NHL tickets sell for the most?",
+      heading: "Which hockey tickets sell for the most?",
       paragraphs: [
         "Rivalries come first. Games between Original Six teams (the Bruins, Blackhawks, Canadiens, Maple Leafs, Rangers and Red Wings) and games between neighbors bring out fans of both sides.",
         "How often a team visits counts too. Opponents from the other conference come once a season, while division opponents come twice. Weekend games usually do better than weeknights, and in the spring a tight playoff race can lift games that looked ordinary in October.",
@@ -279,6 +316,11 @@ export const categories: Category[] = [
         title: "Our advice",
         text: "A weeknight game against a team that's coming back later in the season is often the hardest to sell. If that's the one you're missing, ask for an offer early instead of in game week.",
       },
+    },
+    lastMinute: {
+      heading: "Can I sell my hockey tickets at the last minute?",
+      answer: "Yes. We can buy tickets on game day when there's time to make an offer and finish the transfer before puck drop.",
+      text: "Evening games are the easiest. A 7 PM Eastern puck drop is seven hours after our live chat opens. Weekend matinees are different, because a 1 PM Eastern game starts just an hour after we open. If you have one of those, submit your tickets the day before.",
     },
     faqs: [
       {
@@ -314,7 +356,7 @@ export const categories: Category[] = [
     listHeading: "Upcoming MLB games",
     searchPlaceholder: "Search by team, e.g. Mariners Yankees…",
     eventNoun: "games",
-    title: "Sell MLB Tickets for Cash – Instant Offers",
+    title: "Sell MLB Baseball Tickets for Cash Online",
     metaDescription:
       "Sell your MLB baseball tickets for cash. Pick a game, get an instant offer and get paid via PayPal or Venmo. MLB Ballpark app tickets accepted.",
     heading: ["Sell Your MLB Tickets", "for Cash"],
@@ -323,7 +365,7 @@ export const categories: Category[] = [
     offseason:
       "It's the MLB off-season, so there are no upcoming games to list right now. Games appear here once the new season gets close. You can still search for an event below.",
     guide: {
-      heading: "Sell MLB tickets for the games you'll miss",
+      heading: "Sell baseball tickets for the games you'll miss",
       lead: "An MLB team is scheduled for 81 home games, usually with several in a row against the same opponent.",
       body: "That makes it easy to end up with a ticket for a Wednesday when you can't get away. You don't need to post it on a resale site and compete with the rest of the series. Tell us the game, your section and your row, and we'll send you a cash offer. Accept it, forward the tickets, and we pay you via PayPal or Venmo.",
     },
@@ -336,7 +378,7 @@ export const categories: Category[] = [
         },
         {
           title: "Get a price for that game",
-          text: "Give us the section, row and number of tickets. A Saturday and a Monday in the same series can be worth different amounts. Offers are valid for 24 hours.",
+          text: "Give us the section, row and number of tickets. A Saturday and a Monday in the same series can be worth different amounts. Offers are usually valid for 24 hours, and the email shows the exact time.",
         },
         {
           title: "Forward the tickets",
@@ -346,18 +388,20 @@ export const categories: Category[] = [
       ],
     },
     compare: {
-      heading: "Selling one game out of 81",
-      resale: [
-        "Compete with sellers for every game in the series",
-        "Wait to see what the weather does",
-        "Drop the price when a weekday game doesn't move",
-        "Keep the ticket if nobody wants it",
+      heading: "Where is the best place to sell baseball tickets?",
+      answer:
+        "Want one game off your hands? Sell to TicketCricket. Happy to wait for a higher price? List on a resale site.",
+      rows: [
+        { label: "Who buys", us: "We do, straight from you", resale: "Another baseball fan, if one wants them" },
+        { label: "Price", us: "One offer for your exact game", resale: "You set it and change it yourself" },
+        paidRow("Often after the game"),
+        feesRow,
+        { label: "If nobody buys", us: "You've already been paid", resale: "You keep the tickets" },
       ],
-      us: ["An offer for the exact date you have", "No listing and no price to manage", ...payoutPoints],
-      note: privacyNote,
+      note: sellerNote,
     },
     timing: {
-      heading: "When do MLB tickets sell best?",
+      heading: "When do baseball tickets sell best?",
       paragraphs: [
         "In baseball, the calendar does a lot of the work. Opening Day, summer weekends, rivalry series and giveaway days bring people in. A cold weekday in April, with school still on, is much harder to fill.",
         "By September it comes down to the standings. Games between teams in the race hold up well, while games between teams that are out of it are often among the cheapest of the year.",
@@ -366,6 +410,11 @@ export const categories: Category[] = [
         title: "Our advice",
         text: "There's nearly always another home game soon, so buyers can afford to wait and prices for ordinary games often slide. Get your offer while the game is still a week or two away.",
       },
+    },
+    lastMinute: {
+      heading: "Can I sell my baseball tickets at the last minute?",
+      answer: "Yes, if there's enough time to send you an offer and move the tickets before first pitch.",
+      text: "Baseball has more day games than most sports, and those are the ones to watch. A 1 PM Eastern first pitch comes only an hour after our live chat opens, so get your offer the day before. For a night game, start as early in the day as you can.",
     },
     faqs: [
       {
@@ -379,9 +428,9 @@ export const categories: Category[] = [
           "If the game gets a new date, the sale stays active. If it's cancelled and not rescheduled, we'll ask for the payment back.",
       },
       {
-        question: "Will the MLB lockout affect my 2027 tickets?",
+        question: "What if the MLB season is delayed or shortened?",
         answer:
-          "It could. MLB locked out its players in December 2026, and a long lockout may delay or shorten the 2027 season. If your game moves to a new date, the sale stays active. If it's cancelled and not rescheduled, we'll ask for the payment back.",
+          "It comes down to your own game. If it's played or moved to a new date, the sale stays active. If the league cancels it and doesn't reschedule it, we'll ask for the payment back.",
       },
       {
         question: "Why are there no MLB games in the list?",
@@ -427,7 +476,7 @@ export const categories: Category[] = [
         },
         {
           title: "Get your offer",
-          text: "Enter your section, row and number of tickets as they appear on your order. We check the live market for that night, and your offer is valid for 24 hours.",
+          text: "Enter your section, row and number of tickets as they appear on your order. We check the live market for that night. Your offer is usually valid for 24 hours, and the email shows the exact time.",
         },
         {
           title: "Transfer the tickets",
@@ -437,15 +486,17 @@ export const categories: Category[] = [
       ],
     },
     compare: {
-      heading: "Why not resell your concert tickets yourself?",
-      resale: [
-        "Find out if and when the tour allows resale",
-        "Watch other sellers undercut your price",
-        "Lose out when extra dates are added",
-        "Risk an unsold ticket on the night of the show",
+      heading: "Where is the best place to sell concert tickets?",
+      answer:
+        "If you want a fast, simple sale, sell to TicketCricket. If you can wait and want to try for a higher price, list on a resale site.",
+      rows: [
+        { label: "Who buys", us: "TicketCricket, directly from you", resale: "Another fan, if resale is allowed" },
+        { label: "Price", us: "One cash offer for your show", resale: "You set it, and others can go lower" },
+        paidRow("Often after the show"),
+        feesRow,
+        { label: "If nobody buys", us: "No problem, your tickets are sold", resale: "You're left with the tickets" },
       ],
-      us: ["One cash offer for the night you have", "No seller profile and no listing", ...payoutPoints],
-      note: privacyNote,
+      note: sellerNote,
     },
     timing: {
       heading: "How concert ticket prices change",
@@ -458,17 +509,35 @@ export const categories: Category[] = [
         text: "If you already know you can't go, don't wait for the tour news. Get an offer now, and check your order so you know when the transfer opens.",
       },
     },
+    transfer: {
+      heading: "Can my concert tickets be transferred?",
+      intro:
+        "Check this first, because we can only buy tickets you can send us. Open the app or site where you bought them, choose the concert and look for the Transfer button.",
+      cases: [
+        {
+          title: "The Transfer button works",
+          text: "You're ready. Choose your concert from the list above and get your offer.",
+        },
+        {
+          title: "It's missing or grayed out",
+          text: "It may not be open yet. The event organizer decides when transfer starts, and some tours wait until a few days before the show. Check again later, or ask us on live chat before you accept an offer.",
+        },
+        {
+          title: "Your tickets are listed for resale",
+          text: "Remove the listing first, then look for the button again. Ticketmaster doesn't let you transfer tickets while they're listed.",
+        },
+        {
+          title: "It says non-transferable or Face Value Exchange",
+          text: "The tour limits resale to the original ticket site, so we usually can't buy these. If you're not sure, ask us on live chat before you submit.",
+        },
+      ],
+    },
+    lastMinute: {
+      heading: "Can I sell my concert tickets at the last minute?",
+      answer: "Yes, if there's still time to agree on an offer and transfer the tickets before the doors open.",
+      text: "Most shows are in the evening, so if you know by the morning, you usually have time. Check the Transfer button before anything else, because with only hours to go it's the one thing we can't work around. Then have your section, row and number of tickets ready.",
+    },
     faqs: [
-      {
-        question: "My concert tickets don't have a Transfer button. Can I still sell them?",
-        answer:
-          "Often yes, but maybe not yet. The event organizer decides when transfer opens, and some tours wait until a few days before the show. Our offers are valid for 24 hours, so if the button is missing or greyed out, ask us on live chat before you accept one.",
-      },
-      {
-        question: "My tickets are already listed on Ticketmaster. Can I sell them to you instead?",
-        answer:
-          "Yes, if they haven't sold. Remove the listing first, because Ticketmaster doesn't let you transfer tickets while they're listed for resale.",
-      },
       {
         question: "Can I sell VIP package tickets?",
         answer:

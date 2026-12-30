@@ -26,7 +26,7 @@ export const nhlTeams: Team[] = [
         },
         {
           title: "Get your price",
-          text: "Give us your section, row and how many seats you have. We send an offer based on live market data, and you have 24 hours to accept.",
+          text: "Give us your section, row and how many seats you have. We send an offer based on live market data, and you usually have 24 hours to accept.",
         },
         {
           title: "Transfer on AXS",
@@ -121,7 +121,7 @@ export const nhlTeams: Team[] = [
         },
         {
           title: "Check the offer",
-          text: "Send us your section, row and ticket count. You'll get an offer built on current market prices, open for 24 hours.",
+          text: "Send us your section, row and ticket count. You'll get an offer built on current market prices, usually open for 24 hours.",
         },
         {
           title: "Transfer from the MSG app",
@@ -213,7 +213,7 @@ export const nhlTeams: Team[] = [
         },
         {
           title: "Enter your seats",
-          text: "Let us know the section, row and quantity. We compare them with what similar seats are going for and make an offer that lasts 24 hours.",
+          text: "Let us know the section, row and quantity. We compare them with what similar seats are going for and make an offer that usually lasts 24 hours.",
         },
         {
           title: "Transfer your tickets",
@@ -306,7 +306,7 @@ export const nhlTeams: Team[] = [
         },
         {
           title: "Receive an offer",
-          text: "Fill in your section, row and number of tickets. Our offer reflects what that game is worth right now and stays open for 24 hours.",
+          text: "Fill in your section, row and number of tickets. Our offer reflects what that game is worth right now and usually stays open for 24 hours.",
         },
         {
           title: "Send your tickets",
@@ -398,7 +398,7 @@ export const nhlTeams: Team[] = [
         },
         {
           title: "Get an offer",
-          text: "Add your section, row and how many tickets you're selling. The offer is based on live market data and is valid for 24 hours.",
+          text: "Add your section, row and how many tickets you're selling. The offer is based on live market data and is usually valid for 24 hours.",
         },
         {
           title: "Transfer the tickets",

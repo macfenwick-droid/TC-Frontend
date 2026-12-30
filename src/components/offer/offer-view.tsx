@@ -184,7 +184,7 @@ export function OfferView() {
                 </p>
               ) : (
                 <p className="mt-4 text-sm text-on-dark-muted">
-                  0% seller fees for PayPal payments · Paid within 5 minutes of acceptance
+                  0% seller fees for PayPal payments · Paid in minutes once we receive your tickets
                 </p>
               )}
             </div>

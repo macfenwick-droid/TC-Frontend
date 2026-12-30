@@ -39,7 +39,7 @@ export const faqs: Faq[] = [
     category: "Selling Process",
     question: "How long is my offer valid for?",
     answer:
-      "All offers from TicketCricket are valid for 24 hours from the time they are issued. If you do not accept the offer within that window, it will expire and you will need to resubmit a new request. Market conditions change frequently, so a new offer may differ from the previous one.",
+      "Offers from TicketCricket are usually valid for 24 hours from the time they are issued. Check your offer email for the exact time. If you do not accept the offer within that window, it will expire and you will need to resubmit a new request. Market conditions change frequently, so a new offer may differ from the previous one.",
   },
   {
     category: "Selling Process",

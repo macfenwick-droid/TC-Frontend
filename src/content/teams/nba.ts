@@ -36,7 +36,7 @@ export const nbaTeams: Team[] = [
         },
         {
           title: "Get your offer",
-          text: "Tell us your section, row and how many tickets you have. Offers are based on real-time market data for that exact game and stay valid for 24 hours.",
+          text: "Tell us your section, row and how many tickets you have. Offers are based on real-time market data for that exact game and are usually valid for 24 hours.",
         },
         {
           title: "Transfer from Ticketmaster",
@@ -147,7 +147,7 @@ export const nbaTeams: Team[] = [
         },
         {
           title: "See your offer",
-          text: "Enter your section, row and number of seats. We check live market prices for that game and send an offer that's good for 24 hours.",
+          text: "Enter your section, row and number of seats. We check live market prices for that game and send an offer that's usually good for 24 hours.",
         },
         {
           title: "Transfer the seats",
@@ -239,7 +239,7 @@ export const nbaTeams: Team[] = [
         },
         {
           title: "Tell us your seats",
-          text: "Section, row and quantity are enough. Your offer follows the current market for that game, and you have 24 hours to accept it.",
+          text: "Section, row and quantity are enough. Your offer follows the current market for that game, and you usually have 24 hours to accept it.",
         },
         {
           title: "Send the tickets",
@@ -331,7 +331,7 @@ export const nbaTeams: Team[] = [
         },
         {
           title: "Review the offer",
-          text: "Add your section, row and ticket count. The price we offer is based on real-time market data, and it's yours to accept for 24 hours.",
+          text: "Add your section, row and ticket count. The price we offer is based on real-time market data, and it's usually yours to accept for 24 hours.",
         },
         {
           title: "Transfer in the app",
@@ -424,7 +424,7 @@ export const nbaTeams: Team[] = [
         },
         {
           title: "Get a cash offer",
-          text: "We price your exact section and row using live market data. Take up to 24 hours to decide.",
+          text: "We price your exact section and row using live market data. You usually have 24 hours to decide.",
         },
         {
           title: "Transfer by email",

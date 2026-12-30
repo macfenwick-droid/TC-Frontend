@@ -16,7 +16,7 @@ const benefits: { icon: typeof Zap; title: string; body: string; tint: Tint }[] 
   {
     icon: Clock,
     title: "Paid in Minutes",
-    body: "Once you accept, get paid within 5 minutes to your preferred method.",
+    body: "Once we receive your tickets, we send the payment to your preferred method.",
     tint: "sky",
   },
   {

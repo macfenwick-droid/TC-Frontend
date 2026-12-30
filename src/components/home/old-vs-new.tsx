@@ -18,7 +18,7 @@ const newWay = [
   "Fair, competitive pricing guaranteed",
   "Zero seller fees — for PayPal payments.",
   "Secure, verified transactions",
-  "Get paid in under 5 minutes",
+  "Get paid in minutes after your transfer",
 ];
 
 export function OldVsNew() {
