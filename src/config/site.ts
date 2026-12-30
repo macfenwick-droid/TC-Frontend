@@ -10,9 +10,9 @@ const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.ticketcricket.
 export const siteConfig = {
   name: "TicketCricket",
   url: siteUrl,
-  // Verbatim from the current site's index.html (secondary-market disclosure).
+  // Home page, share cards and app manifest. The resale disclosure is in the footer and top bar.
   description:
-    "TicketCricket is a secondary ticket marketplace. Prices are set by sellers and may be above or below face value.",
+    "Sell your event tickets for cash. Get an offer, transfer your tickets online, and get paid by PayPal or Venmo, usually within minutes.",
   // No X (Twitter) account yet (2026-12-15). When one exists, add `twitterHandle` and set `twitter.site`
   // in src/app/layout.tsx + src/lib/seo.ts, and add the profile URL to `social`.
   /** Square brand mark (Organization logo in JSON-LD, header/footer). All brand files: public/brand/. */

@@ -112,8 +112,8 @@ export function Footer() {
 
         <div className="flex flex-col gap-6 border-t border-ink-2 pt-8">
           <p className="text-sm leading-relaxed text-on-dark-muted">
-            TicketCricket is a ticket reseller and secondary marketplace, not the primary ticket provider. Prices
-            are set by sellers and may be higher or lower than face value.
+            TicketCricket is a ticket reseller, not the primary ticket provider. Resale prices may be higher or lower
+            than face value.
           </p>
           <p className="text-sm text-on-dark-muted">
             © <CopyrightYear /> TicketCricket. All rights reserved.

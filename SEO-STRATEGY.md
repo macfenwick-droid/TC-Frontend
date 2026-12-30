@@ -87,7 +87,7 @@ Found 2026-12-07: production (www.ticketcricket.co) is live on this Next.js app 
       last-minute section, concert transfer check, hockey / baseball wording, no dated copy. Site-wide: offers are
       "usually" valid 24 hours, "Paid in Minutes" counts from the ticket transfer. Left out: season ticket sections.
   - [ ] 👤 Legal check: Ontario games (resale cap) and Washington, DC concerts (10% cap from 2027-01-01).
-  - [ ] Owner decision: home meta description (still the legal disclosure, says nothing about selling).
+  - [x] Home meta description now says what we do (2026-12-31); the resale disclosure stays in the footer and top bar.
 
 ## Phase 3 — Content (weeks 6–16)
 
