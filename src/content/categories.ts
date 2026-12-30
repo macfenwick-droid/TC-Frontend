@@ -516,7 +516,7 @@ export const categories: Category[] = [
       cases: [
         {
           title: "The Transfer button works",
-          text: "You're ready. Choose your concert from the list above and get your offer.",
+          text: "You're ready. Pick your concert from the list above, or search by artist, and get your offer.",
         },
         {
           title: "It's missing or grayed out",
